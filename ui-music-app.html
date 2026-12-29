@@ -212,6 +212,42 @@
   .sw.on{ background:linear-gradient(135deg,var(--accent),#6f5de8); }
   .sw.on i{ left:20px; background:#fff; }
 
+  /* ---------- 加入文件夹：选择面板 ---------- */
+  .pick-head{ display:flex; align-items:center; justify-content:space-between; padding:0 2px 14px; }
+  .pick-head .t{ font-size:16px; font-weight:650; }
+  .pick{ display:flex; align-items:center; gap:12px; padding:12px 2px; border-bottom:1px solid var(--line); font-size:14px; }
+  .pick:last-of-type{ border-bottom:none; }
+  .ficon{
+    width:34px; height:34px; border-radius:10px; flex:none; display:grid; place-items:center;
+    background:var(--surface3); color:#b9b9cc;
+  }
+  .pick .cnt{ font-size:11px; color:var(--muted); margin-top:2px; }
+  .mark{
+    width:22px; height:22px; border-radius:50%; border:1.6px solid #47475a; margin-left:auto;
+    display:grid; place-items:center; flex:none; color:transparent;
+  }
+  .mark.on{ background:linear-gradient(135deg,var(--accent),#6f5de8); border-color:transparent; color:#fff; }
+  .new-folder{ color:var(--accent); font-weight:550; }
+  .new-folder .ficon{ background:rgba(139,124,255,.14); color:var(--accent); border:1px dashed rgba(139,124,255,.45); }
+  .primary{
+    margin-top:16px; height:46px; border-radius:14px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#a293ff,#7a63f0); color:#fff; font-size:14.5px; font-weight:600;
+    box-shadow:0 12px 28px -10px rgba(139,124,255,.8);
+  }
+
+  /* ---------- 文件夹页 ---------- */
+  .folder-row{ display:flex; align-items:center; gap:13px; padding:9px 8px; border-radius:14px; }
+  .fcover{
+    width:48px; height:48px; border-radius:13px; flex:none; display:grid; place-items:center;
+    color:rgba(255,255,255,.92); box-shadow:0 6px 16px -6px rgba(0,0,0,.8);
+  }
+  .folder-new{
+    display:flex; align-items:center; gap:13px; padding:9px 8px; margin-bottom:6px;
+    border:1px dashed rgba(139,124,255,.38); border-radius:14px; color:var(--accent); font-size:13.5px;
+  }
+  .folder-new .fcover{ background:rgba(139,124,255,.12); box-shadow:none; color:var(--accent); }
+  .chev{ color:#54546a; flex:none; }
+
   /* ---------- 标注说明 ---------- */
   .notes{ max-width:1560px; margin:52px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
   .note{ background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
@@ -224,7 +260,7 @@
 <body>
 
 <div class="page-title">本地音乐播放器 · UI 原型</div>
-<div class="page-sub">扫描手机全部音频文件 → 列表展示 → 点击播放 → 单个文件可隐藏（仍保留在手机中，可在「已隐藏」中恢复）</div>
+<div class="page-sub">扫描手机全部音频文件 → 列表展示 → 点击播放 → 单个文件可隐藏 → 歌曲可加入自定义文件夹分组</div>
 
 <div class="stage">
 
@@ -445,6 +481,12 @@
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h11M4 12h11M4 17h7"/><path d="M18 9v6M15 12h6"/></svg>
           添加到播放列表
         </div>
+        <div class="act">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg>
+          <div>加入文件夹
+            <small>我的最爱、上班路上、摇滚…</small>
+          </div>
+        </div>
         <div class="act danger">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9 9 0 0 1 12 6c5 0 9 4.2 10 6-.4.8-1.2 2-2.3 3.1M6.5 7.6C4.5 8.9 3.2 10.6 2 12c1 1.8 5 6 10 6 1.4 0 2.7-.3 3.9-.9"/><circle cx="12" cy="12" r="2.6"/></svg>
           <div>隐藏此文件
@@ -459,9 +501,243 @@
     </div></div>
   </div>
 
-  <!-- ================= 3. 播放页 ================= -->
+  <!-- ================= 3. 加入文件夹（选择面板） ================= -->
   <div class="col">
-    <div class="col-label"><span class="idx">3</span><b>播放页</b> · 点击列表项进入</div>
+    <div class="col-label"><span class="idx">3</span><b>加入文件夹</b> · 二级选择面板</div>
+    <div class="device"><div class="screen">
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="sb-right">
+          <svg class="icon" style="width:22px;height:12px" viewBox="0 0 26 14" fill="none"><rect x=".8" y=".8" width="21" height="12.4" rx="3.4" stroke="currentColor" stroke-width="1.1" opacity=".5"/><rect x="2.6" y="2.6" width="15" height="8.8" rx="2.2" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="body" style="opacity:.4">
+        <div class="topbar">
+          <div>
+            <div class="h1">本地音乐</div>
+            <div class="scan-info"><span class="dot-live"></span>已扫描 3 个目录 · 128 首</div>
+          </div>
+        </div>
+        <div class="list">
+          <div class="song"><div class="cover" style="background:linear-gradient(140deg,#2f8f8f,#1d5f8a)"></div>
+            <div class="song-meta"><div class="song-title">晴天</div><div class="song-sub">周杰伦 · 叶惠美</div></div>
+            <div class="song-time">04:29</div></div>
+          <div class="song"><div class="cover" style="background:linear-gradient(140deg,#d98b3f,#a8452f)"></div>
+            <div class="song-meta"><div class="song-title">起风了</div><div class="song-sub">买辣椒也用券 · 起风了</div></div>
+            <div class="song-time">05:25</div></div>
+          <div class="song"><div class="cover" style="background:linear-gradient(140deg,#4a6bd9,#2b3e94)"></div>
+            <div class="song-meta"><div class="song-title">孤勇者</div><div class="song-sub">陈奕迅 · 孤勇者</div></div>
+            <div class="song-time">04:16</div></div>
+        </div>
+      </div>
+
+      <div class="scrim"></div>
+      <div class="sheet" style="padding-bottom:26px">
+        <div class="handle"></div>
+        <div class="pick-head">
+          <div class="t">加入文件夹</div>
+          <div class="icon-btn" style="width:26px;height:26px">
+            <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </div>
+        </div>
+
+        <div class="pick new-folder">
+          <div class="ficon">
+            <svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          新建文件夹
+        </div>
+
+        <div class="pick">
+          <div class="ficon" style="background:linear-gradient(140deg,#7a63f0,#b14a8a);color:#fff">
+            <svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div>
+            我的最爱
+            <div class="cnt">12 首</div>
+          </div>
+          <div class="mark on">
+            <svg class="icon" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+          </div>
+        </div>
+
+        <div class="pick">
+          <div class="ficon" style="background:linear-gradient(140deg,#4a6bd9,#2b3e94);color:#fff">
+            <svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div>
+            上班路上
+            <div class="cnt">8 首</div>
+          </div>
+          <div class="mark"></div>
+        </div>
+
+        <div class="pick">
+          <div class="ficon" style="background:linear-gradient(140deg,#d98b3f,#a8452f);color:#fff">
+            <svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div>
+            摇滚
+            <div class="cnt">15 首</div>
+          </div>
+          <div class="mark on">
+            <svg class="icon" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+          </div>
+        </div>
+
+        <div class="pick">
+          <div class="ficon" style="background:linear-gradient(140deg,#5aa86f,#2f6f4a);color:#fff">
+            <svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div>
+            学习专注
+            <div class="cnt">6 首</div>
+          </div>
+          <div class="mark"></div>
+        </div>
+
+        <div class="pick">
+          <div class="ficon" style="background:linear-gradient(140deg,#8a5bd9,#c04a8a);color:#fff">
+            <svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div>
+            深夜电台
+            <div class="cnt">6 首</div>
+          </div>
+          <div class="mark"></div>
+        </div>
+
+        <div class="primary">完成（已选 2 个）</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ================= 4. 文件夹页 ================= -->
+  <div class="col">
+    <div class="col-label"><span class="idx">4</span><b>文件夹页</b> · 底部 Tab</div>
+    <div class="device"><div class="screen">
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="sb-right">
+          <svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24" fill="currentColor"><path d="M2 17h3v3H2zM7 13h3v7H7zM12 9h3v11h-3zM17 5h3v15h-3z" opacity=".55"/></svg>
+          <svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7.5 4 3.7 6.1 1.4 9.3l1.7 1.4C4.9 8 8.2 6.2 12 6.2s7.1 1.8 8.9 4.5l1.7-1.4C20.3 6.1 16.5 4 12 4zm0 4.3c-3 0-5.6 1.4-7.3 3.6l1.7 1.4C7.7 11.6 9.7 10.5 12 10.5s4.3 1.1 5.6 2.8l1.7-1.4C17.6 9.7 15 8.3 12 8.3z" opacity=".8"/></svg>
+          <svg class="icon" style="width:22px;height:12px" viewBox="0 0 26 14" fill="none"><rect x=".8" y=".8" width="21" height="12.4" rx="3.4" stroke="currentColor" stroke-width="1.1" opacity=".5"/><rect x="2.6" y="2.6" width="15" height="8.8" rx="2.2" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="topbar">
+          <div>
+            <div class="h1">文件夹</div>
+            <div class="scan-info">共 5 个文件夹 · 47 首</div>
+          </div>
+          <div class="icon-btn" style="margin-top:2px;background:rgba(139,124,255,.16);color:#b7aaff">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+        </div>
+
+        <div class="list" style="padding-top:2px">
+          <div class="folder-new">
+            <div class="fcover">
+              <svg class="icon" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+            新建文件夹
+          </div>
+
+          <div class="folder-row">
+            <div class="fcover" style="background:linear-gradient(140deg,#7a63f0,#b14a8a)">
+              <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div class="song-meta">
+              <div class="song-title">我的最爱</div>
+              <div class="song-sub">12 首 · 48 分钟</div>
+            </div>
+            <svg class="icon chev" style="width:17px;height:17px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="folder-row">
+            <div class="fcover" style="background:linear-gradient(140deg,#4a6bd9,#2b3e94)">
+              <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div class="song-meta">
+              <div class="song-title">上班路上</div>
+              <div class="song-sub">8 首 · 31 分钟</div>
+            </div>
+            <svg class="icon chev" style="width:17px;height:17px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="folder-row">
+            <div class="fcover" style="background:linear-gradient(140deg,#d98b3f,#a8452f)">
+              <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div class="song-meta">
+              <div class="song-title">摇滚</div>
+              <div class="song-sub">15 首 · 1 小时 06 分</div>
+            </div>
+            <svg class="icon chev" style="width:17px;height:17px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="folder-row">
+            <div class="fcover" style="background:linear-gradient(140deg,#5aa86f,#2f6f4a)">
+              <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div class="song-meta">
+              <div class="song-title">学习专注</div>
+              <div class="song-sub">6 首 · 25 分钟</div>
+            </div>
+            <svg class="icon chev" style="width:17px;height:17px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+          </div>
+
+          <div class="folder-row">
+            <div class="fcover" style="background:linear-gradient(140deg,#8a5bd9,#c04a8a)">
+              <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div class="song-meta">
+              <div class="song-title">深夜电台</div>
+              <div class="song-sub">6 首 · 27 分钟</div>
+            </div>
+            <svg class="icon chev" style="width:17px;height:17px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="mini">
+          <div class="mini-progress"><span></span></div>
+          <div class="mini-row">
+            <div class="cover" style="background:linear-gradient(140deg,#7a63f0,#b14a8a)">
+              <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+            </div>
+            <div class="song-meta">
+              <div class="song-title" style="font-size:13px">夜空中最亮的星</div>
+              <div class="song-sub">逃跑计划 · 世界</div>
+            </div>
+            <div class="icon-btn" style="width:30px;height:30px">
+              <svg class="icon" style="width:17px;height:17px" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4h3v16H7zM14.5 4 21 12l-6.5 8z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <div class="tab">
+            <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+            <span>歌曲</span>
+          </div>
+          <div class="tab on">
+            <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>文件夹</span>
+          </div>
+          <div class="tab">
+            <svg class="icon" style="width:21px;height:21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+            <span>设置</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ================= 5. 播放页 ================= -->
+  <div class="col">
+    <div class="col-label"><span class="idx">5</span><b>播放页</b> · 点击列表项进入</div>
     <div class="device"><div class="screen" style="background:radial-gradient(120% 60% at 50% 0%, #2a2350 0%, #0b0b0f 62%)">
       <div class="statusbar">
         <span>9:41</span>
@@ -529,7 +805,7 @@
 
   <!-- ================= 4. 已隐藏管理 ================= -->
   <div class="col">
-    <div class="col-label"><span class="idx">4</span><b>已隐藏</b> · 设置内管理页</div>
+    <div class="col-label"><span class="idx">6</span><b>已隐藏</b> · 设置内管理页</div>
     <div class="device"><div class="screen">
       <div class="statusbar">
         <span>9:41</span>
@@ -625,8 +901,12 @@
     <p>长按或点「…」弹出操作面板，选择「隐藏此文件」只写入本地隐藏表（记录文件路径/ID），<b>不移动、不删除原文件</b>。列表查询时过滤掉这些记录，可在设置 → 已隐藏中逐个恢复或全部恢复。</p>
   </div>
   <div class="note">
-    <h4><span>4</span>需要你确认的点</h4>
-    <p>① 深色主题是否符合预期；② 隐藏入口用长按 + 「…」是否够显眼，是否要改成列表项左滑隐藏；③ 是否保留「文件夹」Tab；④ 播放页是否需要歌词页。</p>
+    <h4><span>4</span>文件夹分组</h4>
+    <p>「文件夹」是 App 内的<b>虚拟分组</b>，不是手机真实目录：新建后把歌曲加进去，<b>文件位置不变、不会复制或移动</b>。一首歌可同时属于多个文件夹；长按文件夹可重命名 / 删除（只删分组，不动歌曲）。</p>
+  </div>
+  <div class="note">
+    <h4><span>5</span>需要你确认的点</h4>
+    <p>① 深色主题是否符合预期；② 隐藏入口用长按 + 「…」是否够显眼，是否要改成列表项左滑；③ 文件夹除「加入」外，是否需要「从文件夹批量移出」；④ 播放页是否需要歌词页。</p>
   </div>
 </div>
 
