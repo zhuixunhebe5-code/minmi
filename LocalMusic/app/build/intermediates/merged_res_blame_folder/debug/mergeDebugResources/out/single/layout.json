@@ -1,5 +1,9 @@
 [
     {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/activity_online.xml",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_online.xml"
+    },
+    {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/activity_player.xml",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_player.xml"
     },
@@ -8,16 +12,8 @@
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/view_mini_player.xml"
     },
     {
-        "merged": "com.localmusic.app-mergeDebugResources-36:/layout/activity_online.xml",
-        "source": "com.localmusic.app-main-39:/layout/activity_online.xml"
-    },
-    {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/item_folder.xml",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/item_folder.xml"
-    },
-    {
-        "merged": "com.localmusic.app-mergeDebugResources-36:/layout/item_online.xml",
-        "source": "com.localmusic.app-main-39:/layout/item_online.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/item_hidden.xml",
@@ -30,6 +26,10 @@
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/activity_hidden.xml",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_hidden.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/item_online.xml",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/item_online.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/item_song.xml",

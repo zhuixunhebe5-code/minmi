@@ -78,6 +78,9 @@ public final class ActivityMainBinding implements ViewBinding {
   public final ScrollView pageSettings;
 
   @NonNull
+  public final LinearLayout rowAllFiles;
+
+  @NonNull
   public final LinearLayout rowHidden;
 
   @NonNull
@@ -112,6 +115,9 @@ public final class ActivityMainBinding implements ViewBinding {
 
   @NonNull
   public final TextView tvAbout;
+
+  @NonNull
+  public final TextView tvAllFilesStatus;
 
   @NonNull
   public final TextView tvEmpty;
@@ -150,12 +156,13 @@ public final class ActivityMainBinding implements ViewBinding {
       @NonNull EditText etSearch, @NonNull LinearLayout folderNew, @NonNull ImageView ivTabFolders,
       @NonNull ImageView ivTabSettings, @NonNull ImageView ivTabSongs,
       @NonNull ViewMiniPlayerBinding miniPlayer, @NonNull LinearLayout pageFolders,
-      @NonNull ScrollView pageSettings, @NonNull LinearLayout rowHidden,
-      @NonNull LinearLayout rowMinDuration, @NonNull LinearLayout rowOnline,
-      @NonNull LinearLayout rowRescan, @NonNull RecyclerView rvFolders,
-      @NonNull RecyclerView rvSongs, @NonNull LinearLayout searchBox,
-      @NonNull LinearLayout tabFolders, @NonNull LinearLayout tabSettings,
-      @NonNull LinearLayout tabSongs, @NonNull LinearLayout titleBar, @NonNull TextView tvAbout,
+      @NonNull ScrollView pageSettings, @NonNull LinearLayout rowAllFiles,
+      @NonNull LinearLayout rowHidden, @NonNull LinearLayout rowMinDuration,
+      @NonNull LinearLayout rowOnline, @NonNull LinearLayout rowRescan,
+      @NonNull RecyclerView rvFolders, @NonNull RecyclerView rvSongs,
+      @NonNull LinearLayout searchBox, @NonNull LinearLayout tabFolders,
+      @NonNull LinearLayout tabSettings, @NonNull LinearLayout tabSongs,
+      @NonNull LinearLayout titleBar, @NonNull TextView tvAbout, @NonNull TextView tvAllFilesStatus,
       @NonNull TextView tvEmpty, @NonNull TextView tvFolderEmpty, @NonNull TextView tvHiddenCount,
       @NonNull TextView tvMinDuration, @NonNull TextView tvMinDurationDesc,
       @NonNull TextView tvScanInfo, @NonNull TextView tvTabFolders, @NonNull TextView tvTabSettings,
@@ -179,6 +186,7 @@ public final class ActivityMainBinding implements ViewBinding {
     this.miniPlayer = miniPlayer;
     this.pageFolders = pageFolders;
     this.pageSettings = pageSettings;
+    this.rowAllFiles = rowAllFiles;
     this.rowHidden = rowHidden;
     this.rowMinDuration = rowMinDuration;
     this.rowOnline = rowOnline;
@@ -191,6 +199,7 @@ public final class ActivityMainBinding implements ViewBinding {
     this.tabSongs = tabSongs;
     this.titleBar = titleBar;
     this.tvAbout = tvAbout;
+    this.tvAllFilesStatus = tvAllFilesStatus;
     this.tvEmpty = tvEmpty;
     this.tvFolderEmpty = tvFolderEmpty;
     this.tvHiddenCount = tvHiddenCount;
@@ -339,6 +348,12 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.rowAllFiles;
+      LinearLayout rowAllFiles = ViewBindings.findChildViewById(rootView, id);
+      if (rowAllFiles == null) {
+        break missingId;
+      }
+
       id = R.id.rowHidden;
       LinearLayout rowHidden = ViewBindings.findChildViewById(rootView, id);
       if (rowHidden == null) {
@@ -411,6 +426,12 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvAllFilesStatus;
+      TextView tvAllFilesStatus = ViewBindings.findChildViewById(rootView, id);
+      if (tvAllFilesStatus == null) {
+        break missingId;
+      }
+
       id = R.id.tvEmpty;
       TextView tvEmpty = ViewBindings.findChildViewById(rootView, id);
       if (tvEmpty == null) {
@@ -474,10 +495,10 @@ public final class ActivityMainBinding implements ViewBinding {
       return new ActivityMainBinding((LinearLayout) rootView, bottomNav, btnClear, btnGrant,
           btnOnline, btnRescan, chipAll, chipHidden, chipRecent, chipRow, emptyView, etSearch,
           folderNew, ivTabFolders, ivTabSettings, ivTabSongs, binding_miniPlayer, pageFolders,
-          pageSettings, rowHidden, rowMinDuration, rowOnline, rowRescan, rvFolders, rvSongs,
-          searchBox, tabFolders, tabSettings, tabSongs, titleBar, tvAbout, tvEmpty, tvFolderEmpty,
-          tvHiddenCount, tvMinDuration, tvMinDurationDesc, tvScanInfo, tvTabFolders, tvTabSettings,
-          tvTabSongs, tvTitle);
+          pageSettings, rowAllFiles, rowHidden, rowMinDuration, rowOnline, rowRescan, rvFolders,
+          rvSongs, searchBox, tabFolders, tabSettings, tabSongs, titleBar, tvAbout,
+          tvAllFilesStatus, tvEmpty, tvFolderEmpty, tvHiddenCount, tvMinDuration, tvMinDurationDesc,
+          tvScanInfo, tvTabFolders, tvTabSettings, tvTabSongs, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

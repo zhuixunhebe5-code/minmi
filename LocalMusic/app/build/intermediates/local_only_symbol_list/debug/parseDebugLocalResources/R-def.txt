@@ -112,6 +112,7 @@ id modeChip
 id pageFolders
 id pageSettings
 id progress
+id rowAllFiles
 id rowFolder
 id rowHidden
 id rowHide
@@ -130,6 +131,7 @@ id tabSettings
 id tabSongs
 id titleBar
 id tvAbout
+id tvAllFilesStatus
 id tvArtist
 id tvDur
 id tvEmpty
@@ -167,6 +169,14 @@ string act_hide
 string act_hide_desc
 string act_info
 string act_play
+string all_files_desc
+string all_files_dialog_msg
+string all_files_dialog_title
+string all_files_entry
+string all_files_go
+string all_files_granted
+string all_files_later
+string all_files_not_granted
 string app_name
 string folder_done
 string folder_empty
@@ -193,7 +203,10 @@ string play_all
 string repeat_all
 string repeat_off
 string repeat_one
+string scan_done
 string scan_empty
+string scan_limited
+string scan_progress
 string scanning
 string search_hint
 string set_about

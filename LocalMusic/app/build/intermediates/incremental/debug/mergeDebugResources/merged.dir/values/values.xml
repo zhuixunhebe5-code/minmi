@@ -2001,6 +2001,14 @@
     <string name="act_hide_desc">从列表中移除，文件仍保留在手机中</string>
     <string name="act_info">查看文件信息</string>
     <string name="act_play">立即播放</string>
+    <string name="all_files_desc">遍历全盘文件，找出未被系统音乐库收录的音频</string>
+    <string name="all_files_dialog_msg">为了扫描手机里所有音频文件（包括没被系统音乐库索引的），需要允许本应用访问全部文件。仅用于扫描音频，不会上传或修改你的文件。\n\n不授权也能用，但只能看到系统音乐库里的歌曲。</string>
+    <string name="all_files_dialog_title">需要「所有文件访问权限」</string>
+    <string name="all_files_entry">所有文件访问权限</string>
+    <string name="all_files_go">去开启</string>
+    <string name="all_files_granted">已授予</string>
+    <string name="all_files_later">以后再说</string>
+    <string name="all_files_not_granted">未授予 · 点击开启</string>
     <string name="androidx_startup" translatable="false">androidx.startup</string>
     <string name="app_name">本地音乐</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
@@ -2167,7 +2175,10 @@
     <string name="repeat_all">列表循环</string>
     <string name="repeat_off">顺序播放</string>
     <string name="repeat_one">单曲循环</string>
+    <string name="scan_done">已收录 %1$d 首 · 时长 ≥ %2$d 秒</string>
     <string name="scan_empty">没有找到时长超过 %1$d 秒的音频文件</string>
+    <string name="scan_limited">未开启「所有文件访问权限」，仅收录系统音乐库中的音频</string>
+    <string name="scan_progress">全盘扫描中：已检查 %1$d 个文件 · 已收录 %2$d 首</string>
     <string name="scanning">正在扫描手机音频…</string>
     <string name="search_hint">搜索歌曲、歌手</string>
     <string name="search_menu_title">Search</string>

@@ -4,8 +4,11 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.Settings
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,6 +35,7 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
     private var currentTab = 0
     private var recentSort = false
     private var query = ""
+    private var lastAllFilesState = false
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -73,6 +77,13 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         }
         binding.rowOnline.setOnClickListener {
             startActivity(Intent(this, OnlineActivity::class.java))
+        }
+        binding.rowAllFiles.setOnClickListener {
+            if (hasAllFilesAccess()) {
+                Toast.makeText(this, "已获得所有文件访问权限", Toast.LENGTH_SHORT).show()
+            } else {
+                requestAllFilesAccess()
+            }
         }
 
         binding.chipAll.setOnClickListener { selectRecent(false) }
@@ -136,6 +147,15 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
 
     override fun onResume() {
         super.onResume()
+        // 从系统设置返回时，若刚授予「所有文件访问权限」则重新全盘扫描
+        val granted = hasAllFilesAccess()
+        if (granted && !lastAllFilesState && MusicCache.scanned) {
+            lastAllFilesState = granted
+            startScan()
+            return
+        }
+        lastAllFilesState = granted
+
         if (MusicCache.scanned) {
             allSongs = MusicCache.songs
             applyFilter()
@@ -176,12 +196,58 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         binding.tvScanInfo.text = getString(R.string.scanning)
         if (adapter.itemCount == 0) showEmpty(getString(R.string.scanning), false)
 
-        MusicCache.rescan(this, Store.minSeconds(this) * 1000) { list ->
+        val minSeconds = Store.minSeconds(this).toInt()
+        MusicCache.rescan(
+            context = this,
+            minMs = minSeconds * 1000L,
+            onProgress = { scanned, found ->
+                binding.tvScanInfo.text = getString(R.string.scan_progress, scanned, found)
+            }
+        ) { list ->
             allSongs = list
             applyFilter()
             refreshFolders()
             updateSettings()
+            binding.tvScanInfo.text = getString(R.string.scan_done, list.size, minSeconds)
         }
+        maybeAskAllFiles()
+    }
+
+    private fun hasAllFilesAccess(): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            true
+        }
+
+    private fun requestAllFilesAccess() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            Toast.makeText(this, "当前系统版本无需该权限", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val appIntent = Intent(
+            Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+            Uri.parse("package:$packageName")
+        )
+        val opened = runCatching { startActivity(appIntent) }.isSuccess
+        if (!opened) {
+            runCatching { startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+        }
+    }
+
+    private fun maybeAskAllFiles() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        if (hasAllFilesAccess()) return
+        val prefs = getSharedPreferences("ui_state", MODE_PRIVATE)
+        if (prefs.getBoolean("all_files_asked", false)) return
+        prefs.edit().putBoolean("all_files_asked", true).apply()
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.all_files_dialog_title)
+            .setMessage(R.string.all_files_dialog_msg)
+            .setPositiveButton(R.string.all_files_go) { _, _ -> requestAllFilesAccess() }
+            .setNegativeButton(R.string.all_files_later, null)
+            .show()
     }
 
     // ---------------- 列表 ----------------
@@ -297,6 +363,19 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         val min = Store.minSeconds(this)
         binding.tvMinDuration.text = "$min 秒"
         binding.tvMinDurationDesc.text = getString(R.string.set_min_duration_desc, min.toInt())
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            binding.rowAllFiles.visibility = View.VISIBLE
+            val granted = hasAllFilesAccess()
+            binding.tvAllFilesStatus.text = getString(
+                if (granted) R.string.all_files_granted else R.string.all_files_not_granted
+            )
+            binding.tvAllFilesStatus.setTextColor(
+                getColor(if (granted) R.color.ok else R.color.accent)
+            )
+        } else {
+            binding.rowAllFiles.visibility = View.GONE
+        }
     }
 
     private fun chooseMinDuration() {

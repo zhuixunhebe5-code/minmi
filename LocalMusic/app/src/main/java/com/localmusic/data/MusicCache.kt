@@ -17,6 +17,9 @@ object MusicCache {
     var scanning: Boolean = false
         private set
 
+    @Volatile
+    private var progressListener: ((Int, Int) -> Unit)? = null
+
     private val pending = mutableListOf<(List<Song>) -> Unit>()
 
     private fun update(list: List<Song>) {
@@ -42,7 +45,13 @@ object MusicCache {
         enqueueScan(context, minMs, callback)
     }
 
-    fun rescan(context: Context, minMs: Long, callback: (List<Song>) -> Unit) {
+    fun rescan(
+        context: Context,
+        minMs: Long,
+        onProgress: (Int, Int) -> Unit,
+        callback: (List<Song>) -> Unit
+    ) {
+        progressListener = onProgress
         enqueueScan(context, minMs, callback)
     }
 
@@ -50,7 +59,13 @@ object MusicCache {
         pending.add(callback)
         if (scanning) return
         scanning = true
-        MusicRepository.scan(context, minMs) { list -> update(list) }
+        MusicRepository.scan(
+            context = context,
+            minDurationMs = minMs,
+            onProgress = { scannedCount, found ->
+                progressListener?.invoke(scannedCount, found)
+            }
+        ) { list -> update(list) }
     }
 
     fun byIds(ids: Set<Long>): List<Song> {
