@@ -4,10 +4,6 @@
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_app.xml"
     },
     {
-        "merged": "com.localmusic.app-debug-37:/layout_dialog_song_sheet.xml.flat",
-        "source": "com.localmusic.app-main-39:/layout/dialog_song_sheet.xml"
-    },
-    {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_mic.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_mic.xml"
     },
@@ -60,6 +56,10 @@
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_folder.xml"
     },
     {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_pin.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_pin.xml"
+    },
+    {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_thumb_seek.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/thumb_seek.xml"
     },
@@ -94,10 +94,6 @@
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_hide.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_hide.xml"
-    },
-    {
-        "merged": "com.localmusic.app-debug-37:/drawable_ic_pin.xml.flat",
-        "source": "com.localmusic.app-main-39:/drawable/ic_pin.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_chevron.xml.flat",
@@ -270,5 +266,9 @@
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_info.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_info.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-37:/drawable_ic_drag.xml.flat",
+        "source": "com.localmusic.app-main-39:/drawable/ic_drag.xml"
     }
 ]

@@ -32,6 +32,25 @@ class SongAdapter(
 
     val current: List<Song> get() = items
 
+    /** 拖拽手柄按下时回调，用于启动 ItemTouchHelper */
+    var dragStarter: ((RecyclerView.ViewHolder) -> Unit)? = null
+
+    var dragEnabled: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                notifyDataSetChanged()
+            }
+        }
+
+    fun move(from: Int, to: Int) {
+        if (from == to) return
+        if (from !in items.indices || to !in items.indices) return
+        val song = items.removeAt(from)
+        items.add(to, song)
+        notifyItemMoved(from, to)
+    }
+
     fun submit(list: List<Song>) {
         items.clear()
         items.addAll(list)
@@ -59,6 +78,20 @@ class SongAdapter(
 
             binding.ivPin.visibility =
                 if (pinnedIds.contains(song.id)) android.view.View.VISIBLE else android.view.View.GONE
+
+            val canDrag = dragEnabled && dragStarter != null
+            binding.ivDrag.visibility =
+                if (canDrag) android.view.View.VISIBLE else android.view.View.GONE
+            if (canDrag) {
+                binding.ivDrag.setOnTouchListener { _, event ->
+                    if (event.actionMasked == android.view.MotionEvent.ACTION_DOWN) {
+                        dragStarter?.invoke(this)
+                    }
+                    false
+                }
+            } else {
+                binding.ivDrag.setOnTouchListener(null)
+            }
 
             val active = song.id == playingId
             binding.root.setBackgroundResource(

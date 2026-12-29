@@ -27,6 +27,9 @@ public final class ItemSongBinding implements ViewBinding {
   public final ImageView ivCover;
 
   @NonNull
+  public final ImageView ivDrag;
+
+  @NonNull
   public final ImageView ivPin;
 
   @NonNull
@@ -39,11 +42,12 @@ public final class ItemSongBinding implements ViewBinding {
   public final TextView tvTitle;
 
   private ItemSongBinding(@NonNull LinearLayout rootView, @NonNull ImageView btnMore,
-      @NonNull ImageView ivCover, @NonNull ImageView ivPin, @NonNull TextView tvSub,
-      @NonNull TextView tvTime, @NonNull TextView tvTitle) {
+      @NonNull ImageView ivCover, @NonNull ImageView ivDrag, @NonNull ImageView ivPin,
+      @NonNull TextView tvSub, @NonNull TextView tvTime, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.btnMore = btnMore;
     this.ivCover = ivCover;
+    this.ivDrag = ivDrag;
     this.ivPin = ivPin;
     this.tvSub = tvSub;
     this.tvTime = tvTime;
@@ -89,6 +93,12 @@ public final class ItemSongBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.ivDrag;
+      ImageView ivDrag = ViewBindings.findChildViewById(rootView, id);
+      if (ivDrag == null) {
+        break missingId;
+      }
+
       id = R.id.ivPin;
       ImageView ivPin = ViewBindings.findChildViewById(rootView, id);
       if (ivPin == null) {
@@ -113,8 +123,8 @@ public final class ItemSongBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ItemSongBinding((LinearLayout) rootView, btnMore, ivCover, ivPin, tvSub, tvTime,
-          tvTitle);
+      return new ItemSongBinding((LinearLayout) rootView, btnMore, ivCover, ivDrag, ivPin, tvSub,
+          tvTime, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

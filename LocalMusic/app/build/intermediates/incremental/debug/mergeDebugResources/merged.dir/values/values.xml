@@ -2032,6 +2032,7 @@
     <string name="character_counter_overflowed_content_description">Character limit exceeded %1$d of %2$d</string>
     <string name="character_counter_pattern" translatable="false">%1$d/%2$d</string>
     <string name="clear_text_end_icon_content_description">Clear text</string>
+    <string name="drag_hint">按住拖动可调整顺序</string>
     <string description="Screen reader announcement for when a checkbox is on error. [CHAR LIMIT=NONE]" name="error_a11y_label">
     Error: invalid
   </string>
@@ -2213,7 +2214,7 @@
   </string>
     <string description="Content description for the X button to clear text [CHAR_LIMIT=NONE]" name="searchview_clear_text_content_description">Clear text</string>
     <string description="Content description for the navigation button to return to the previous screen [CHAR_LIMIT=NONE]" name="searchview_navigation_content_description">Back</string>
-    <string name="set_about">咸鱼音乐 v1.9 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v2.0 · 扫描手机全部音频，全部数据留在本机</string>
     <string name="set_hidden_count">%1$d 首</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_min_duration">最短时长</string>

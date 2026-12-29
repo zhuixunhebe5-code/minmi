@@ -65,6 +65,16 @@
         android:textSize="11.5sp" />
 
     <ImageView
+        android:id="@+id/ivDrag"
+        android:layout_width="26dp"
+        android:layout_height="34dp"
+        android:contentDescription="@string/drag_hint"
+        android:padding="7dp"
+        android:src="@drawable/ic_drag"
+        android:tint="@color/muted_deep"
+        android:visibility="gone" />
+
+    <ImageView
         android:id="@+id/btnMore"
         android:layout_width="34dp"
         android:layout_height="34dp"

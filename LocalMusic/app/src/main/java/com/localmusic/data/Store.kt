@@ -16,6 +16,7 @@ object Store {
     private const val KEY_FOLDERS = "folders"
     private const val KEY_MIN_SECONDS = "min_seconds"
     private const val KEY_PINNED = "pinned_ids"
+    private const val KEY_ORDER = "song_order"
 
     const val DEFAULT_MIN_SECONDS = 20L
 
@@ -141,6 +142,18 @@ object Store {
             .putStringSet(KEY_PINNED, ids.map { it.toString() }.toSet())
             .apply()
         return pinned
+    }
+
+    // ---------------- 手动排序 ----------------
+
+    fun savedOrder(context: Context): List<Long> =
+        prefs(context).getString(KEY_ORDER, "")
+            .orEmpty()
+            .split(',')
+            .mapNotNull { it.trim().toLongOrNull() }
+
+    fun saveOrder(context: Context, ids: List<Long>) {
+        prefs(context).edit().putString(KEY_ORDER, ids.joinToString(",")).apply()
     }
 
     // ---------------- 文件夹（虚拟分组） ----------------

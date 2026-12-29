@@ -16,7 +16,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.localmusic.R
 import com.localmusic.data.MusicCache
 import com.localmusic.data.Song
@@ -29,6 +31,7 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var adapter: SongAdapter
+    private lateinit var dragHelper: ItemTouchHelper
     private lateinit var folderAdapter: FolderAdapter
 
     private var allSongs: List<Song> = emptyList()
@@ -65,6 +68,7 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         )
         binding.rvSongs.layoutManager = LinearLayoutManager(this)
         binding.rvSongs.adapter = adapter
+        setupDragSort()
 
         folderAdapter = FolderAdapter { name -> openFolder(name) }
         binding.rvFolders.layoutManager = LinearLayoutManager(this)
@@ -283,9 +287,16 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         if (recentSort) list = list.sortedByDescending { it.dateAdded }
 
         val pinned = Store.pinnedIds(this)
-        list = list.sortedByDescending { if (pinned.contains(it.id)) 1 else 0 }
+        val orderIndex = Store.savedOrder(this)
+            .withIndex()
+            .associate { (index, id) -> id to index }
+        if (orderIndex.isNotEmpty()) {
+            list = list.sortedBy { orderIndex[it.id] ?: Int.MAX_VALUE }
+        }
+        list = list.sortedBy { if (pinned.contains(it.id)) 0 else 1 }
 
         adapter.pinnedIds = pinned
+        adapter.dragEnabled = query.isBlank() && !recentSort
         adapter.submit(list)
         adapter.playingId = PlaybackHub.state.song?.id ?: -1L
 
@@ -313,6 +324,35 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         binding.emptyView.visibility = View.VISIBLE
         binding.tvEmpty.text = text
         binding.btnGrant.visibility = if (showGrant) View.VISIBLE else View.GONE
+    }
+
+    private fun setupDragSort() {
+        adapter.dragStarter = { holder -> dragHelper.startDrag(holder) }
+        dragHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.UP or ItemTouchHelper.DOWN,
+            0
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean {
+                val from = viewHolder.bindingAdapterPosition
+                val to = target.bindingAdapterPosition
+                adapter.move(from, to)
+                return true
+            }
+
+            override fun isLongPressDragEnabled(): Boolean = false
+
+            override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
+                super.clearView(recyclerView, viewHolder)
+                Store.saveOrder(this@MainActivity, adapter.current.map { it.id })
+            }
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
+        })
+        dragHelper.attachToRecyclerView(binding.rvSongs)
     }
 
     private fun playFrom(list: List<Song>, index: Int) {

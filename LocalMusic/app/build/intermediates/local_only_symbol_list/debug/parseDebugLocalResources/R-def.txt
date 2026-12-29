@@ -49,6 +49,7 @@ drawable ic_check
 drawable ic_chevron
 drawable ic_close
 drawable ic_download
+drawable ic_drag
 drawable ic_edit
 drawable ic_folder
 drawable ic_hide
@@ -102,6 +103,7 @@ id etSearch
 id folderNew
 id ivArt
 id ivCover
+id ivDrag
 id ivMode
 id ivPin
 id ivTabFolders
@@ -198,6 +200,7 @@ string all_files_granted
 string all_files_later
 string all_files_not_granted
 string app_name
+string drag_hint
 string folder_done
 string folder_empty
 string folder_new
