@@ -40,6 +40,9 @@ class PlayerActivity : AppCompatActivity(), PlaybackHub.Listener {
         binding.actFolder.setOnClickListener {
             song?.let { s -> SongActions.pickFolders(this, s) { } }
         }
+        binding.actLyrics.setOnClickListener {
+            song?.let { s -> LyricsSheet.show(this, s) }
+        }
         binding.actHide.setOnClickListener {
             val s = song ?: return@setOnClickListener
             SongActions.hide(this, s) { }

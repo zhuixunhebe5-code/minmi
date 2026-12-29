@@ -3064,6 +3064,7 @@ drawable ic_hide
 drawable ic_info
 drawable ic_keyboard_black_24dp
 drawable ic_list_add
+drawable ic_lyrics
 drawable ic_m3_chip_check
 drawable ic_m3_chip_checked_circle
 drawable ic_m3_chip_close
@@ -3217,6 +3218,7 @@ id accessibility_custom_action_9
 id actFolder
 id actHide
 id actInfo
+id actLyrics
 id action0
 id actionDown
 id actionDownUp
@@ -3271,6 +3273,7 @@ id bounceEnd
 id bounceStart
 id btnBack
 id btnClear
+id btnCloseLyrics
 id btnDownload
 id btnGrant
 id btnMore
@@ -3285,6 +3288,7 @@ id btnRescan
 id btnRestore
 id btnRestoreAll
 id btnSearch
+id btnSearchLyrics
 id buttonPanel
 id cache_measures
 id callMeasure
@@ -3448,6 +3452,7 @@ id line3
 id linear
 id listMode
 id list_item
+id lyricsContainer
 id m3_side_sheet
 id marquee
 id masked
@@ -3613,6 +3618,7 @@ id screen
 id scroll
 id scrollIndicatorDown
 id scrollIndicatorUp
+id scrollLyrics
 id scrollView
 id scrollable
 id searchBox
@@ -3732,6 +3738,8 @@ id tvEmpty
 id tvFolderEmpty
 id tvHiddenCount
 id tvHint
+id tvLyricsMeta
+id tvLyricsTitle
 id tvMeta
 id tvMinDuration
 id tvMinDurationDesc
@@ -3908,6 +3916,7 @@ layout design_navigation_menu
 layout design_navigation_menu_item
 layout design_text_input_end_icon
 layout design_text_input_start_icon
+layout dialog_lyrics
 layout dialog_song_sheet
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
@@ -4018,6 +4027,7 @@ string act_add_folder
 string act_hide
 string act_hide_desc
 string act_info
+string act_lyrics
 string act_pin
 string act_play
 string act_rename
@@ -4070,6 +4080,12 @@ string hidden_title
 string hide_bottom_view_on_scroll_behavior
 string icon_content_description
 string item_view_role_description
+string lyrics_close
+string lyrics_loading
+string lyrics_not_found
+string lyrics_not_found_hint
+string lyrics_search
+string lyrics_search_hint
 string m3_exceed_max_badge_text_suffix
 string m3_ref_typeface_brand_medium
 string m3_ref_typeface_brand_regular

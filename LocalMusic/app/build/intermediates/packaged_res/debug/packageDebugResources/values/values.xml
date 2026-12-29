@@ -22,6 +22,7 @@
     <string name="act_hide">隐藏此文件</string>
     <string name="act_hide_desc">从列表中移除，文件仍保留在手机中</string>
     <string name="act_info">查看文件信息</string>
+    <string name="act_lyrics">歌词</string>
     <string name="act_pin">置顶</string>
     <string name="act_play">立即播放</string>
     <string name="act_rename">重命名</string>
@@ -47,6 +48,12 @@
     <string name="hidden_restore">恢复</string>
     <string name="hidden_restore_all">全部恢复</string>
     <string name="hidden_title">已隐藏的音乐</string>
+    <string name="lyrics_close">关闭</string>
+    <string name="lyrics_loading">正在搜索歌词…</string>
+    <string name="lyrics_not_found">没有找到匹配的歌词</string>
+    <string name="lyrics_not_found_hint">可以点「搜索歌词」按「歌手 歌名」再试一次，或把同名 .lrc 文件放在歌曲旁边</string>
+    <string name="lyrics_search">搜索歌词</string>
+    <string name="lyrics_search_hint">歌手 歌名</string>
     <string name="online_download">下载</string>
     <string name="online_empty">尚无结果，输入关键词后点「搜索」</string>
     <string name="online_entry">在线搜索与下载</string>
@@ -90,7 +97,7 @@
     <string name="scan_progress">全盘扫描中：已检查 %1$d 个文件 · 已收录 %2$d 首</string>
     <string name="scanning">正在扫描手机音频…</string>
     <string name="search_hint">搜索歌曲、歌手</string>
-    <string name="set_about">咸鱼音乐 v2.1 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v2.2 · 扫描手机全部音频，全部数据留在本机</string>
     <string name="set_hidden_count">%1$d 首</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_min_duration">最短时长</string>

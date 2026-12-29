@@ -2000,6 +2000,7 @@
     <string name="act_hide">隐藏此文件</string>
     <string name="act_hide_desc">从列表中移除，文件仍保留在手机中</string>
     <string name="act_info">查看文件信息</string>
+    <string name="act_lyrics">歌词</string>
     <string name="act_pin">置顶</string>
     <string name="act_play">立即播放</string>
     <string name="act_rename">重命名</string>
@@ -2054,6 +2055,12 @@
     <string name="hide_bottom_view_on_scroll_behavior" translatable="false">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
     <string description="Content description for an icon that appears in the title area of a dialog" name="icon_content_description">Dialog Icon</string>
     <string name="item_view_role_description">Tab</string>
+    <string name="lyrics_close">关闭</string>
+    <string name="lyrics_loading">正在搜索歌词…</string>
+    <string name="lyrics_not_found">没有找到匹配的歌词</string>
+    <string name="lyrics_not_found_hint">可以点「搜索歌词」按「歌手 歌名」再试一次，或把同名 .lrc 文件放在歌曲旁边</string>
+    <string name="lyrics_search">搜索歌词</string>
+    <string name="lyrics_search_hint">歌手 歌名</string>
     <string name="m3_exceed_max_badge_text_suffix" translatable="false"><ns2:g example="Some te" id="part of a long text">%1$s</ns2:g><ns2:g example="…" id="suffix">%2$s</ns2:g></string>
     <string name="m3_ref_typeface_brand_medium" translatable="false">sans-serif-medium</string>
     <string name="m3_ref_typeface_brand_regular" translatable="false">sans-serif</string>
@@ -2214,7 +2221,7 @@
   </string>
     <string description="Content description for the X button to clear text [CHAR_LIMIT=NONE]" name="searchview_clear_text_content_description">Clear text</string>
     <string description="Content description for the navigation button to return to the previous screen [CHAR_LIMIT=NONE]" name="searchview_navigation_content_description">Back</string>
-    <string name="set_about">咸鱼音乐 v2.1 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v2.2 · 扫描手机全部音频，全部数据留在本机</string>
     <string name="set_hidden_count">%1$d 首</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_min_duration">最短时长</string>

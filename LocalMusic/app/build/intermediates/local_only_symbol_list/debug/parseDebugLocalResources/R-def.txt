@@ -55,6 +55,7 @@ drawable ic_folder
 drawable ic_hide
 drawable ic_info
 drawable ic_list_add
+drawable ic_lyrics
 drawable ic_mic
 drawable ic_more
 drawable ic_music
@@ -76,9 +77,11 @@ drawable thumb_seek
 id actFolder
 id actHide
 id actInfo
+id actLyrics
 id bottomNav
 id btnBack
 id btnClear
+id btnCloseLyrics
 id btnDownload
 id btnGrant
 id btnMore
@@ -93,6 +96,7 @@ id btnRescan
 id btnRestore
 id btnRestoreAll
 id btnSearch
+id btnSearchLyrics
 id chipAll
 id chipHidden
 id chipRecent
@@ -110,6 +114,7 @@ id ivTabFolders
 id ivTabSettings
 id ivTabSongs
 id levelRow
+id lyricsContainer
 id miniArtist
 id miniCover
 id miniNext
@@ -138,6 +143,7 @@ id rowRescan
 id rvFolders
 id rvResults
 id rvSongs
+id scrollLyrics
 id searchBox
 id seek
 id sourceMic
@@ -154,6 +160,8 @@ id tvEmpty
 id tvFolderEmpty
 id tvHiddenCount
 id tvHint
+id tvLyricsMeta
+id tvLyricsTitle
 id tvMeta
 id tvMinDuration
 id tvMinDurationDesc
@@ -177,6 +185,7 @@ layout activity_main
 layout activity_online
 layout activity_player
 layout activity_record
+layout dialog_lyrics
 layout dialog_song_sheet
 layout item_folder
 layout item_hidden
@@ -187,6 +196,7 @@ string act_add_folder
 string act_hide
 string act_hide_desc
 string act_info
+string act_lyrics
 string act_pin
 string act_play
 string act_rename
@@ -212,6 +222,12 @@ string hidden_hint
 string hidden_restore
 string hidden_restore_all
 string hidden_title
+string lyrics_close
+string lyrics_loading
+string lyrics_not_found
+string lyrics_not_found_hint
+string lyrics_search
+string lyrics_search_hint
 string online_download
 string online_empty
 string online_entry

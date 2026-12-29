@@ -31,6 +31,9 @@ public final class ActivityPlayerBinding implements ViewBinding {
   public final LinearLayout actInfo;
 
   @NonNull
+  public final LinearLayout actLyrics;
+
+  @NonNull
   public final ImageView btnBack;
 
   @NonNull
@@ -76,16 +79,17 @@ public final class ActivityPlayerBinding implements ViewBinding {
   public final TextView tvTitle;
 
   private ActivityPlayerBinding(@NonNull LinearLayout rootView, @NonNull LinearLayout actFolder,
-      @NonNull LinearLayout actHide, @NonNull LinearLayout actInfo, @NonNull ImageView btnBack,
-      @NonNull ImageView btnMore, @NonNull ImageView btnNext, @NonNull ImageView btnPlay,
-      @NonNull ImageView btnPrev, @NonNull ImageView btnRepeat, @NonNull ImageView ivArt,
-      @NonNull ImageView ivMode, @NonNull LinearLayout modeChip, @NonNull SeekBar seek,
-      @NonNull TextView tvArtist, @NonNull TextView tvDur, @NonNull TextView tvMode,
-      @NonNull TextView tvPos, @NonNull TextView tvTitle) {
+      @NonNull LinearLayout actHide, @NonNull LinearLayout actInfo, @NonNull LinearLayout actLyrics,
+      @NonNull ImageView btnBack, @NonNull ImageView btnMore, @NonNull ImageView btnNext,
+      @NonNull ImageView btnPlay, @NonNull ImageView btnPrev, @NonNull ImageView btnRepeat,
+      @NonNull ImageView ivArt, @NonNull ImageView ivMode, @NonNull LinearLayout modeChip,
+      @NonNull SeekBar seek, @NonNull TextView tvArtist, @NonNull TextView tvDur,
+      @NonNull TextView tvMode, @NonNull TextView tvPos, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.actFolder = actFolder;
     this.actHide = actHide;
     this.actInfo = actInfo;
+    this.actLyrics = actLyrics;
     this.btnBack = btnBack;
     this.btnMore = btnMore;
     this.btnNext = btnNext;
@@ -145,6 +149,12 @@ public final class ActivityPlayerBinding implements ViewBinding {
       id = R.id.actInfo;
       LinearLayout actInfo = ViewBindings.findChildViewById(rootView, id);
       if (actInfo == null) {
+        break missingId;
+      }
+
+      id = R.id.actLyrics;
+      LinearLayout actLyrics = ViewBindings.findChildViewById(rootView, id);
+      if (actLyrics == null) {
         break missingId;
       }
 
@@ -239,8 +249,8 @@ public final class ActivityPlayerBinding implements ViewBinding {
       }
 
       return new ActivityPlayerBinding((LinearLayout) rootView, actFolder, actHide, actInfo,
-          btnBack, btnMore, btnNext, btnPlay, btnPrev, btnRepeat, ivArt, ivMode, modeChip, seek,
-          tvArtist, tvDur, tvMode, tvPos, tvTitle);
+          actLyrics, btnBack, btnMore, btnNext, btnPlay, btnPrev, btnRepeat, ivArt, ivMode,
+          modeChip, seek, tvArtist, tvDur, tvMode, tvPos, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
