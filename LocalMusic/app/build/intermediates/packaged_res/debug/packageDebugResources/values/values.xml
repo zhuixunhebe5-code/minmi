@@ -46,11 +46,11 @@
     <string name="online_download">下载</string>
     <string name="online_empty">尚无结果，输入关键词后点「搜索」</string>
     <string name="online_entry">在线搜索与下载</string>
-    <string name="online_hint">曲库来自 Internet Archive 的公共领域 / CC 授权音频，可直接搜索下载；也可以粘贴任意音频直链（mp3/m4a/ogg/flac）。下载后保存在「音乐/本地音乐」并自动入库。</string>
+    <string name="online_hint">① 搜索：曲库来自 Internet Archive 的公共领域 / CC 授权音频；② 粘贴网页地址：自动提取页面里的音频直链（含内嵌播放器 / iframe）；③ 粘贴音频直链（mp3/m4a/ogg/flac）直接下载。下载后保存到「音乐/本地音乐」并自动入库，请确保下载内容你有权使用。</string>
     <string name="online_hint_short">搜索免费授权音频，或粘贴音频直链</string>
     <string name="online_no_result">没有搜索到相关音频，换个关键词试试</string>
     <string name="online_search">搜索</string>
-    <string name="online_search_hint">搜索歌曲关键词，或粘贴音频直链</string>
+    <string name="online_search_hint">搜索关键词，或粘贴网页/音频直链</string>
     <string name="online_title">在线音乐</string>
     <string name="permission_needed">需要读取音频权限才能扫描本地音乐</string>
     <string name="play_all">播放全部</string>

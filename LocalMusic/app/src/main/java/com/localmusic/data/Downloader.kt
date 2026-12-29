@@ -24,6 +24,7 @@ object Downloader {
         context: Context,
         url: String,
         fileName: String,
+        referer: String? = null,
         onProgress: (Int) -> Unit,
         onFinish: (Boolean, String) -> Unit
     ) {
@@ -41,6 +42,7 @@ object Downloader {
                 readTimeout = 30000
                 instanceFollowRedirects = true
                 setRequestProperty("User-Agent", "Mozilla/5.0 (Android) LocalMusic/1.0")
+                if (!referer.isNullOrBlank()) setRequestProperty("Referer", referer)
             }
 
             val code = connection.responseCode

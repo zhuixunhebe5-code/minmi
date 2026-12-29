@@ -15,6 +15,7 @@ import com.localmusic.R
 import com.localmusic.data.Downloader
 import com.localmusic.data.MusicCache
 import com.localmusic.data.OnlineSource
+import com.localmusic.data.WebAudioExtractor
 import com.localmusic.databinding.ActivityOnlineBinding
 import java.util.concurrent.Executors
 
@@ -27,6 +28,9 @@ class OnlineActivity : AppCompatActivity() {
     private lateinit var adapter: OnlineAdapter
     private val executor = Executors.newSingleThreadExecutor()
     private var pendingAction: (() -> Unit)? = null
+
+    /** 直接可下载的地址：trackId -> (音频地址, 页面地址) */
+    private val directLinks = mutableMapOf<String, Pair<String, String?>>()
 
     private val storagePermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -64,11 +68,59 @@ class OnlineActivity : AppCompatActivity() {
             return
         }
         if (input.startsWith("http://") || input.startsWith("https://")) {
-            downloadDirectLink(input)
+            if (isAudioLink(input)) downloadDirectLink(input) else extractFromPage(input)
         } else {
             search(input)
         }
     }
+
+    private fun isAudioLink(url: String): Boolean {
+        val path = url.substringBefore('?').lowercase()
+        return listOf(".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".wav")
+            .any { path.endsWith(it) }
+    }
+
+    /** 抓取网页中的音频直链，列出候选 */
+    private fun extractFromPage(pageUrl: String) {
+        binding.progress.visibility = View.VISIBLE
+        binding.tvEmpty.visibility = View.GONE
+        directLinks.clear()
+
+        executor.execute {
+            val result = runCatching { WebAudioExtractor.extract(pageUrl) }
+            runOnUiThread {
+                binding.progress.visibility = View.GONE
+                result.onSuccess { candidates ->
+                    if (candidates.isEmpty()) {
+                        binding.tvEmpty.visibility = View.VISIBLE
+                        binding.tvEmpty.text = "这个网页里没有找到可下载的音频地址"
+                        return@onSuccess
+                    }
+                    val tracks = candidates.mapIndexed { index, candidate ->
+                        val id = "web:$index:${candidate.url.hashCode()}"
+                        directLinks[id] = candidate.url to pageUrl
+                        OnlineSource.Track(
+                            id = id,
+                            title = candidate.label,
+                            creator = "网页音频 · 来自 ${hostOf(pageUrl)}"
+                        )
+                    }
+                    adapter.submit(tracks)
+                    if (tracks.size == 1) {
+                        requestDownload(tracks.first())
+                    } else {
+                        toast("找到 ${tracks.size} 个音频，点击右侧按钮下载")
+                    }
+                }.onFailure { error ->
+                    binding.tvEmpty.visibility = View.VISIBLE
+                    binding.tvEmpty.text = "网页解析失败：${error.message ?: "无法访问"}"
+                }
+            }
+        }
+    }
+
+    private fun hostOf(url: String): String =
+        runCatching { java.net.URI(url).host }.getOrNull().orEmpty()
 
     private fun search(query: String) {
         binding.progress.visibility = View.VISIBLE
@@ -94,6 +146,17 @@ class OnlineActivity : AppCompatActivity() {
     }
 
     private fun requestDownload(track: OnlineSource.Track) {
+        val direct = directLinks[track.id]
+        if (direct != null) {
+            adapter.setStatus(track.id, "准备下载")
+            startDownload(
+                url = direct.first,
+                fileName = Downloader.fileNameFromUrl(direct.first),
+                track = track,
+                pageUrl = direct.second
+            )
+            return
+        }
         adapter.setStatus(track.id, "解析中…")
         executor.execute {
             val resolved = runCatching { OnlineSource.resolve(track) }.getOrNull()
@@ -113,13 +176,19 @@ class OnlineActivity : AppCompatActivity() {
         startDownload(url, name, null)
     }
 
-    private fun startDownload(url: String, fileName: String, track: OnlineSource.Track?) {
+    private fun startDownload(
+        url: String,
+        fileName: String,
+        track: OnlineSource.Track?,
+        pageUrl: String? = null
+    ) {
         withStoragePermission {
             executor.execute {
                 Downloader.download(
                     context = this,
                     url = url,
                     fileName = fileName,
+                    referer = pageUrl,
                     onProgress = { percent ->
                         runOnUiThread {
                             track?.let { adapter.setStatus(it.id, "下载中 $percent%") }
