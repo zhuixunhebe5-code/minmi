@@ -22,6 +22,14 @@ class SongAdapter(
             }
         }
 
+    var pinnedIds: Set<Long> = emptySet()
+        set(value) {
+            if (field != value) {
+                field = value
+                notifyDataSetChanged()
+            }
+        }
+
     val current: List<Song> get() = items
 
     fun submit(list: List<Song>) {
@@ -48,6 +56,9 @@ class SongAdapter(
             binding.tvTitle.text = song.title
             binding.tvSub.text = "${song.subtitle} · ${song.album.ifBlank { "未知专辑" }}"
             binding.tvTime.text = song.durationText
+
+            binding.ivPin.visibility =
+                if (pinnedIds.contains(song.id)) android.view.View.VISIBLE else android.view.View.GONE
 
             val active = song.id == playingId
             binding.root.setBackgroundResource(

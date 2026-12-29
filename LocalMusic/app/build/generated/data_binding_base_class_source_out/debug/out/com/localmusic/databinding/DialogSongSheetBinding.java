@@ -33,6 +33,9 @@ public final class DialogSongSheetBinding implements ViewBinding {
   public final LinearLayout rowInfo;
 
   @NonNull
+  public final LinearLayout rowPin;
+
+  @NonNull
   public final LinearLayout rowPlay;
 
   @NonNull
@@ -42,6 +45,9 @@ public final class DialogSongSheetBinding implements ViewBinding {
   public final TextView tvPath;
 
   @NonNull
+  public final TextView tvPinLabel;
+
+  @NonNull
   public final TextView tvSub;
 
   @NonNull
@@ -49,16 +55,19 @@ public final class DialogSongSheetBinding implements ViewBinding {
 
   private DialogSongSheetBinding(@NonNull LinearLayout rootView, @NonNull ImageView ivCover,
       @NonNull LinearLayout rowFolder, @NonNull LinearLayout rowHide, @NonNull LinearLayout rowInfo,
-      @NonNull LinearLayout rowPlay, @NonNull LinearLayout rowRename, @NonNull TextView tvPath,
-      @NonNull TextView tvSub, @NonNull TextView tvTitle) {
+      @NonNull LinearLayout rowPin, @NonNull LinearLayout rowPlay, @NonNull LinearLayout rowRename,
+      @NonNull TextView tvPath, @NonNull TextView tvPinLabel, @NonNull TextView tvSub,
+      @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.ivCover = ivCover;
     this.rowFolder = rowFolder;
     this.rowHide = rowHide;
     this.rowInfo = rowInfo;
+    this.rowPin = rowPin;
     this.rowPlay = rowPlay;
     this.rowRename = rowRename;
     this.tvPath = tvPath;
+    this.tvPinLabel = tvPinLabel;
     this.tvSub = tvSub;
     this.tvTitle = tvTitle;
   }
@@ -114,6 +123,12 @@ public final class DialogSongSheetBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.rowPin;
+      LinearLayout rowPin = ViewBindings.findChildViewById(rootView, id);
+      if (rowPin == null) {
+        break missingId;
+      }
+
       id = R.id.rowPlay;
       LinearLayout rowPlay = ViewBindings.findChildViewById(rootView, id);
       if (rowPlay == null) {
@@ -132,6 +147,12 @@ public final class DialogSongSheetBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvPinLabel;
+      TextView tvPinLabel = ViewBindings.findChildViewById(rootView, id);
+      if (tvPinLabel == null) {
+        break missingId;
+      }
+
       id = R.id.tvSub;
       TextView tvSub = ViewBindings.findChildViewById(rootView, id);
       if (tvSub == null) {
@@ -145,7 +166,7 @@ public final class DialogSongSheetBinding implements ViewBinding {
       }
 
       return new DialogSongSheetBinding((LinearLayout) rootView, ivCover, rowFolder, rowHide,
-          rowInfo, rowPlay, rowRename, tvPath, tvSub, tvTitle);
+          rowInfo, rowPin, rowPlay, rowRename, tvPath, tvPinLabel, tvSub, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -282,6 +282,10 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         }
         if (recentSort) list = list.sortedByDescending { it.dateAdded }
 
+        val pinned = Store.pinnedIds(this)
+        list = list.sortedByDescending { if (pinned.contains(it.id)) 1 else 0 }
+
+        adapter.pinnedIds = pinned
         adapter.submit(list)
         adapter.playingId = PlaybackHub.state.song?.id ?: -1L
 

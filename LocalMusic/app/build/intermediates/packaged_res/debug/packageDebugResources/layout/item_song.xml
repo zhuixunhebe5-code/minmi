@@ -19,6 +19,16 @@
         android:padding="12dp"
         android:src="@drawable/ic_music" />
 
+    <ImageView
+        android:id="@+id/ivPin"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="6dp"
+        android:contentDescription="@string/act_pin"
+        android:src="@drawable/ic_pin"
+        android:tint="@color/accent"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"

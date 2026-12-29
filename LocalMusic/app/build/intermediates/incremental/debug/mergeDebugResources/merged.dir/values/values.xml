@@ -2000,8 +2000,10 @@
     <string name="act_hide">隐藏此文件</string>
     <string name="act_hide_desc">从列表中移除，文件仍保留在手机中</string>
     <string name="act_info">查看文件信息</string>
+    <string name="act_pin">置顶</string>
     <string name="act_play">立即播放</string>
     <string name="act_rename">重命名</string>
+    <string name="act_unpin">取消置顶</string>
     <string name="all_files_desc">遍历全盘文件，找出未被系统音乐库收录的音频</string>
     <string name="all_files_dialog_msg">为了扫描手机里所有音频文件（包括没被系统音乐库索引的），需要允许本应用访问全部文件。仅用于扫描音频，不会上传或修改你的文件。\n\n不授权也能用，但只能看到系统音乐库里的歌曲。</string>
     <string name="all_files_dialog_title">需要「所有文件访问权限」</string>
@@ -2172,6 +2174,8 @@
     <string name="path_password_eye_mask_visible" translatable="false">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_strike_through" translatable="false">M3.27,4.27 L19.74,20.74</string>
     <string name="permission_needed">需要读取音频权限才能扫描本地音乐</string>
+    <string name="pin_done">已置顶，列表顶部显示</string>
+    <string name="pin_removed">已取消置顶</string>
     <string name="play_all">播放全部</string>
     <string name="record_entry">录制音源</string>
     <string name="record_entry_desc">用麦克风录制声音，保存到音乐库</string>
@@ -2209,7 +2213,7 @@
   </string>
     <string description="Content description for the X button to clear text [CHAR_LIMIT=NONE]" name="searchview_clear_text_content_description">Clear text</string>
     <string description="Content description for the navigation button to return to the previous screen [CHAR_LIMIT=NONE]" name="searchview_navigation_content_description">Back</string>
-    <string name="set_about">咸鱼音乐 v1.8 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v1.9 · 扫描手机全部音频，全部数据留在本机</string>
     <string name="set_hidden_count">%1$d 首</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_min_duration">最短时长</string>

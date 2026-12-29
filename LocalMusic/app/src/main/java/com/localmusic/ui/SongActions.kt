@@ -54,6 +54,20 @@ object SongActions {
             dialog.dismiss()
             rename(activity, song, onChanged)
         }
+        val pinned = Store.isPinned(activity, song.id)
+        binding.tvPinLabel.text = activity.getString(
+            if (pinned) R.string.act_unpin else R.string.act_pin
+        )
+        binding.rowPin.setOnClickListener {
+            dialog.dismiss()
+            val nowPinned = Store.togglePin(activity, song.id)
+            Toast.makeText(
+                activity,
+                if (nowPinned) R.string.pin_done else R.string.pin_removed,
+                Toast.LENGTH_SHORT
+            ).show()
+            onChanged()
+        }
         binding.rowHide.setOnClickListener {
             dialog.dismiss()
             hide(activity, song, onChanged)

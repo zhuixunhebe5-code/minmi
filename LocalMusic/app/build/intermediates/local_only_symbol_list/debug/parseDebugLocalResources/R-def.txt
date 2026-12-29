@@ -59,6 +59,7 @@ drawable ic_more
 drawable ic_music
 drawable ic_next
 drawable ic_pause
+drawable ic_pin
 drawable ic_play
 drawable ic_plus
 drawable ic_prev
@@ -102,6 +103,7 @@ id folderNew
 id ivArt
 id ivCover
 id ivMode
+id ivPin
 id ivTabFolders
 id ivTabSettings
 id ivTabSongs
@@ -126,6 +128,7 @@ id rowHide
 id rowInfo
 id rowMinDuration
 id rowOnline
+id rowPin
 id rowPlay
 id rowRecord
 id rowRename
@@ -155,6 +158,7 @@ id tvMinDurationDesc
 id tvMode
 id tvName
 id tvPath
+id tvPinLabel
 id tvPos
 id tvScanInfo
 id tvStatus
@@ -181,8 +185,10 @@ string act_add_folder
 string act_hide
 string act_hide_desc
 string act_info
+string act_pin
 string act_play
 string act_rename
+string act_unpin
 string all_files_desc
 string all_files_dialog_msg
 string all_files_dialog_title
@@ -213,6 +219,8 @@ string online_search
 string online_search_hint
 string online_title
 string permission_needed
+string pin_done
+string pin_removed
 string play_all
 string record_entry
 string record_entry_desc

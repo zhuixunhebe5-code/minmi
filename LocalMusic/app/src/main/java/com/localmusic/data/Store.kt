@@ -15,6 +15,7 @@ object Store {
     private const val KEY_HIDDEN_META = "hidden_meta"
     private const val KEY_FOLDERS = "folders"
     private const val KEY_MIN_SECONDS = "min_seconds"
+    private const val KEY_PINNED = "pinned_ids"
 
     const val DEFAULT_MIN_SECONDS = 20L
 
@@ -114,6 +115,32 @@ object Store {
             )
         }
         return arr
+    }
+
+    // ---------------- 置顶 ----------------
+
+    fun pinnedIds(context: Context): Set<Long> =
+        prefs(context).getStringSet(KEY_PINNED, emptySet())
+            .orEmpty()
+            .mapNotNull { it.toLongOrNull() }
+            .toSet()
+
+    fun isPinned(context: Context, id: Long): Boolean = pinnedIds(context).contains(id)
+
+    /** 返回操作后是否处于置顶状态 */
+    fun togglePin(context: Context, id: Long): Boolean {
+        val ids = pinnedIds(context).toMutableSet()
+        val pinned = if (ids.contains(id)) {
+            ids.remove(id)
+            false
+        } else {
+            ids.add(id)
+            true
+        }
+        prefs(context).edit()
+            .putStringSet(KEY_PINNED, ids.map { it.toString() }.toSet())
+            .apply()
+        return pinned
     }
 
     // ---------------- 文件夹（虚拟分组） ----------------

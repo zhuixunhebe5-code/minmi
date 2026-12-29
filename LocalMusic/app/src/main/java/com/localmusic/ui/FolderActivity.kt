@@ -57,7 +57,10 @@ class FolderActivity : AppCompatActivity() {
     private fun loadSongs() {
         MusicCache.ensure(this, Store.minSeconds(this) * 1000) { all ->
             val ids = Store.folderIds(this, folderName)
+            val pinned = Store.pinnedIds(this)
             val list = all.filter { ids.contains(it.id) }
+                .sortedByDescending { if (pinned.contains(it.id)) 1 else 0 }
+            adapter.pinnedIds = pinned
             adapter.submit(list)
             adapter.playingId = PlaybackHub.state.song?.id ?: -1L
             val minutes = list.sumOf { it.duration } / 60000

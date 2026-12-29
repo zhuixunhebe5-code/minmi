@@ -17,6 +17,10 @@
     <string name="act_add_folder">加入文件夹</string>
     <string name="act_hide">隐藏此文件</string>
     <string name="act_hide_desc">从列表中移除，文件仍保留在手机中</string>
+    <string name="act_pin">置顶</string>
+    <string name="act_unpin">取消置顶</string>
+    <string name="pin_done">已置顶，列表顶部显示</string>
+    <string name="pin_removed">已取消置顶</string>
     <string name="act_rename">重命名</string>
     <string name="rename_title">重命名歌曲</string>
     <string name="rename_hint">新的歌曲名称</string>
@@ -48,7 +52,7 @@
     <string name="set_rescan">重新扫描全部音频</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_hidden_count">%1$d 首</string>
-    <string name="set_about">咸鱼音乐 v1.8 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v1.9 · 扫描手机全部音频，全部数据留在本机</string>
 
     <string name="online_title">在线音乐</string>
     <string name="online_search">搜索</string>
