@@ -85,6 +85,12 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
                 requestAllFilesAccess()
             }
         }
+        binding.btnRecord.setOnClickListener {
+            startActivity(Intent(this, RecordActivity::class.java))
+        }
+        binding.rowRecord.setOnClickListener {
+            startActivity(Intent(this, RecordActivity::class.java))
+        }
 
         binding.chipAll.setOnClickListener { selectRecent(false) }
         binding.chipRecent.setOnClickListener { selectRecent(true) }

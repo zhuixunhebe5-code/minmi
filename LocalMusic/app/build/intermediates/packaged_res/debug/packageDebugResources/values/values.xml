@@ -54,6 +54,14 @@
     <string name="online_title">在线音乐</string>
     <string name="permission_needed">需要读取音频权限才能扫描本地音乐</string>
     <string name="play_all">播放全部</string>
+    <string name="record_entry">录制音源</string>
+    <string name="record_entry_desc">用麦克风录制声音，保存到音乐库</string>
+    <string name="record_hint">录音保存在「音乐/本地音乐/录音」目录，结束后自动加入音乐列表并可播放；录音不受 20 秒时长限制。</string>
+    <string name="record_need_permission">需要麦克风权限才能录音</string>
+    <string name="record_recording">正在录音… 再次点击结束并保存</string>
+    <string name="record_saved">已保存：%1$s</string>
+    <string name="record_start_hint">点击下方按钮开始录音</string>
+    <string name="record_title">录音</string>
     <string name="repeat_all">列表循环</string>
     <string name="repeat_off">顺序播放</string>
     <string name="repeat_one">单曲循环</string>

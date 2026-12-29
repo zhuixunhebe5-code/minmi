@@ -3017,9 +3017,11 @@ drawable bg_cover6
 drawable bg_cover_gray
 drawable bg_handle
 drawable bg_hint
+drawable bg_level_bar
 drawable bg_mini
 drawable bg_nav
 drawable bg_play_circle
+drawable bg_record_circle
 drawable bg_restore
 drawable bg_row_new
 drawable bg_search
@@ -3063,6 +3065,7 @@ drawable ic_list_add
 drawable ic_m3_chip_check
 drawable ic_m3_chip_checked_circle
 drawable ic_m3_chip_close
+drawable ic_mic
 drawable ic_more
 drawable ic_mtrl_checked_circle
 drawable ic_mtrl_chip_checked_black
@@ -3082,6 +3085,7 @@ drawable ic_search_black_24
 drawable ic_settings
 drawable ic_shuffle
 drawable ic_songs
+drawable ic_stop
 drawable indeterminate_static
 drawable m3_avd_hide_password
 drawable m3_avd_show_password
@@ -3271,6 +3275,7 @@ id btnNext
 id btnOnline
 id btnPlay
 id btnPrev
+id btnRecord
 id btnRemove
 id btnRepeat
 id btnRescan
@@ -3432,6 +3437,7 @@ id layout
 id left
 id leftToRight
 id legacy
+id levelRow
 id line1
 id line3
 id linear
@@ -3586,6 +3592,7 @@ id rowInfo
 id rowMinDuration
 id rowOnline
 id rowPlay
+id rowRecord
 id rowRescan
 id row_index_key
 id rvFolders
@@ -3730,6 +3737,7 @@ id tvTabFolders
 id tvTabSettings
 id tvTabSongs
 id tvTime
+id tvTimer
 id tvTitle
 id unchecked
 id uniform
@@ -3873,6 +3881,7 @@ layout activity_hidden
 layout activity_main
 layout activity_online
 layout activity_player
+layout activity_record
 layout custom_dialog
 layout design_bottom_navigation_item
 layout design_bottom_sheet_dialog
@@ -4163,6 +4172,14 @@ string path_password_eye_mask_visible
 string path_password_strike_through
 string permission_needed
 string play_all
+string record_entry
+string record_entry_desc
+string record_hint
+string record_need_permission
+string record_recording
+string record_saved
+string record_start_hint
+string record_title
 string repeat_all
 string repeat_off
 string repeat_one

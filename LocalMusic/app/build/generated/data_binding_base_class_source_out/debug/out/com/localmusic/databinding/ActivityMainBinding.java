@@ -36,6 +36,9 @@ public final class ActivityMainBinding implements ViewBinding {
   public final ImageView btnOnline;
 
   @NonNull
+  public final ImageView btnRecord;
+
+  @NonNull
   public final ImageView btnRescan;
 
   @NonNull
@@ -88,6 +91,9 @@ public final class ActivityMainBinding implements ViewBinding {
 
   @NonNull
   public final LinearLayout rowOnline;
+
+  @NonNull
+  public final LinearLayout rowRecord;
 
   @NonNull
   public final LinearLayout rowRescan;
@@ -151,14 +157,15 @@ public final class ActivityMainBinding implements ViewBinding {
 
   private ActivityMainBinding(@NonNull LinearLayout rootView, @NonNull LinearLayout bottomNav,
       @NonNull ImageView btnClear, @NonNull TextView btnGrant, @NonNull ImageView btnOnline,
-      @NonNull ImageView btnRescan, @NonNull TextView chipAll, @NonNull TextView chipHidden,
-      @NonNull TextView chipRecent, @NonNull LinearLayout chipRow, @NonNull LinearLayout emptyView,
-      @NonNull EditText etSearch, @NonNull LinearLayout folderNew, @NonNull ImageView ivTabFolders,
-      @NonNull ImageView ivTabSettings, @NonNull ImageView ivTabSongs,
-      @NonNull ViewMiniPlayerBinding miniPlayer, @NonNull LinearLayout pageFolders,
-      @NonNull ScrollView pageSettings, @NonNull LinearLayout rowAllFiles,
-      @NonNull LinearLayout rowHidden, @NonNull LinearLayout rowMinDuration,
-      @NonNull LinearLayout rowOnline, @NonNull LinearLayout rowRescan,
+      @NonNull ImageView btnRecord, @NonNull ImageView btnRescan, @NonNull TextView chipAll,
+      @NonNull TextView chipHidden, @NonNull TextView chipRecent, @NonNull LinearLayout chipRow,
+      @NonNull LinearLayout emptyView, @NonNull EditText etSearch, @NonNull LinearLayout folderNew,
+      @NonNull ImageView ivTabFolders, @NonNull ImageView ivTabSettings,
+      @NonNull ImageView ivTabSongs, @NonNull ViewMiniPlayerBinding miniPlayer,
+      @NonNull LinearLayout pageFolders, @NonNull ScrollView pageSettings,
+      @NonNull LinearLayout rowAllFiles, @NonNull LinearLayout rowHidden,
+      @NonNull LinearLayout rowMinDuration, @NonNull LinearLayout rowOnline,
+      @NonNull LinearLayout rowRecord, @NonNull LinearLayout rowRescan,
       @NonNull RecyclerView rvFolders, @NonNull RecyclerView rvSongs,
       @NonNull LinearLayout searchBox, @NonNull LinearLayout tabFolders,
       @NonNull LinearLayout tabSettings, @NonNull LinearLayout tabSongs,
@@ -172,6 +179,7 @@ public final class ActivityMainBinding implements ViewBinding {
     this.btnClear = btnClear;
     this.btnGrant = btnGrant;
     this.btnOnline = btnOnline;
+    this.btnRecord = btnRecord;
     this.btnRescan = btnRescan;
     this.chipAll = chipAll;
     this.chipHidden = chipHidden;
@@ -190,6 +198,7 @@ public final class ActivityMainBinding implements ViewBinding {
     this.rowHidden = rowHidden;
     this.rowMinDuration = rowMinDuration;
     this.rowOnline = rowOnline;
+    this.rowRecord = rowRecord;
     this.rowRescan = rowRescan;
     this.rvFolders = rvFolders;
     this.rvSongs = rvSongs;
@@ -260,6 +269,12 @@ public final class ActivityMainBinding implements ViewBinding {
       id = R.id.btnOnline;
       ImageView btnOnline = ViewBindings.findChildViewById(rootView, id);
       if (btnOnline == null) {
+        break missingId;
+      }
+
+      id = R.id.btnRecord;
+      ImageView btnRecord = ViewBindings.findChildViewById(rootView, id);
+      if (btnRecord == null) {
         break missingId;
       }
 
@@ -369,6 +384,12 @@ public final class ActivityMainBinding implements ViewBinding {
       id = R.id.rowOnline;
       LinearLayout rowOnline = ViewBindings.findChildViewById(rootView, id);
       if (rowOnline == null) {
+        break missingId;
+      }
+
+      id = R.id.rowRecord;
+      LinearLayout rowRecord = ViewBindings.findChildViewById(rootView, id);
+      if (rowRecord == null) {
         break missingId;
       }
 
@@ -493,12 +514,12 @@ public final class ActivityMainBinding implements ViewBinding {
       }
 
       return new ActivityMainBinding((LinearLayout) rootView, bottomNav, btnClear, btnGrant,
-          btnOnline, btnRescan, chipAll, chipHidden, chipRecent, chipRow, emptyView, etSearch,
-          folderNew, ivTabFolders, ivTabSettings, ivTabSongs, binding_miniPlayer, pageFolders,
-          pageSettings, rowAllFiles, rowHidden, rowMinDuration, rowOnline, rowRescan, rvFolders,
-          rvSongs, searchBox, tabFolders, tabSettings, tabSongs, titleBar, tvAbout,
-          tvAllFilesStatus, tvEmpty, tvFolderEmpty, tvHiddenCount, tvMinDuration, tvMinDurationDesc,
-          tvScanInfo, tvTabFolders, tvTabSettings, tvTabSongs, tvTitle);
+          btnOnline, btnRecord, btnRescan, chipAll, chipHidden, chipRecent, chipRow, emptyView,
+          etSearch, folderNew, ivTabFolders, ivTabSettings, ivTabSongs, binding_miniPlayer,
+          pageFolders, pageSettings, rowAllFiles, rowHidden, rowMinDuration, rowOnline, rowRecord,
+          rowRescan, rvFolders, rvSongs, searchBox, tabFolders, tabSettings, tabSongs, titleBar,
+          tvAbout, tvAllFilesStatus, tvEmpty, tvFolderEmpty, tvHiddenCount, tvMinDuration,
+          tvMinDurationDesc, tvScanInfo, tvTabFolders, tvTabSettings, tvTabSongs, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

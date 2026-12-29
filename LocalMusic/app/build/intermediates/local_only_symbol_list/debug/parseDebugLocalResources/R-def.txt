@@ -31,9 +31,11 @@ drawable bg_cover6
 drawable bg_cover_gray
 drawable bg_handle
 drawable bg_hint
+drawable bg_level_bar
 drawable bg_mini
 drawable bg_nav
 drawable bg_play_circle
+drawable bg_record_circle
 drawable bg_restore
 drawable bg_row_new
 drawable bg_search
@@ -51,6 +53,7 @@ drawable ic_folder
 drawable ic_hide
 drawable ic_info
 drawable ic_list_add
+drawable ic_mic
 drawable ic_more
 drawable ic_music
 drawable ic_next
@@ -65,6 +68,7 @@ drawable ic_search
 drawable ic_settings
 drawable ic_shuffle
 drawable ic_songs
+drawable ic_stop
 drawable thumb_seek
 id actFolder
 id actHide
@@ -79,6 +83,7 @@ id btnNext
 id btnOnline
 id btnPlay
 id btnPrev
+id btnRecord
 id btnRemove
 id btnRepeat
 id btnRescan
@@ -99,6 +104,7 @@ id ivMode
 id ivTabFolders
 id ivTabSettings
 id ivTabSongs
+id levelRow
 id miniArtist
 id miniCover
 id miniNext
@@ -120,6 +126,7 @@ id rowInfo
 id rowMinDuration
 id rowOnline
 id rowPlay
+id rowRecord
 id rowRescan
 id rvFolders
 id rvResults
@@ -152,12 +159,14 @@ id tvTabFolders
 id tvTabSettings
 id tvTabSongs
 id tvTime
+id tvTimer
 id tvTitle
 layout activity_folder
 layout activity_hidden
 layout activity_main
 layout activity_online
 layout activity_player
+layout activity_record
 layout dialog_song_sheet
 layout item_folder
 layout item_hidden
@@ -200,6 +209,14 @@ string online_search_hint
 string online_title
 string permission_needed
 string play_all
+string record_entry
+string record_entry_desc
+string record_hint
+string record_need_permission
+string record_recording
+string record_saved
+string record_start_hint
+string record_title
 string repeat_all
 string repeat_off
 string repeat_one

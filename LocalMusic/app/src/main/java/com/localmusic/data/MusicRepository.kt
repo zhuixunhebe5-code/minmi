@@ -24,6 +24,9 @@ object MusicRepository {
         "mp3", "m4a", "aac", "flac", "ogg", "opus", "wav", "wma", "ape", "amr", "mp2", "3gp", "mid"
     )
 
+    /** 录音目录不受 20 秒限制（短录音也要能出现在列表里） */
+    private const val RECORD_DIR = "/本地音乐/录音/"
+
     private val executor = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
@@ -66,9 +69,10 @@ object MusicRepository {
             MediaStore.Audio.Media.SIZE,
             MediaStore.Audio.Media.DATE_ADDED
         )
+        val lowerBound = if (minDurationMs > 1000L) 1000L else minDurationMs
         val selection =
             "${MediaStore.Audio.Media.DURATION} >= ? AND ${MediaStore.Audio.Media.SIZE} > 0"
-        val args = arrayOf(minDurationMs.toString())
+        val args = arrayOf(lowerBound.toString())
 
         runCatching {
             context.contentResolver.query(
@@ -91,7 +95,8 @@ object MusicRepository {
                     val id = cursor.getLong(idCol)
                     val path = cursor.getString(dataCol) ?: continue
                     val duration = cursor.getLong(durationCol)
-                    if (duration < minDurationMs) continue
+                    val isRecording = path.contains(RECORD_DIR)
+                    if (duration < minDurationMs && !isRecording) continue
 
                     val rawTitle = cursor.getString(titleCol)
                     val title = if (rawTitle.isNullOrBlank()) {
@@ -163,7 +168,8 @@ object MusicRepository {
                 val path = file.absolutePath
                 if (!knownPaths.add(path)) continue
 
-                val song = readFileMeta(file, minDurationMs) ?: continue
+                val limit = if (path.contains(RECORD_DIR)) 1000L else minDurationMs
+                val song = readFileMeta(file, limit) ?: continue
                 result.add(song)
             }
         }

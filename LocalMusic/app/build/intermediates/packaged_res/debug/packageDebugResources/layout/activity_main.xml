@@ -45,6 +45,16 @@
         </LinearLayout>
 
         <ImageView
+            android:id="@+id/btnRecord"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/record_entry"
+            android:padding="9dp"
+            android:src="@drawable/ic_mic"
+            android:tint="@color/muted" />
+
+        <ImageView
             android:id="@+id/btnOnline"
             android:layout_width="40dp"
             android:layout_height="40dp"
@@ -337,6 +347,52 @@
                         android:layout_width="17dp"
                         android:layout_height="17dp"
                         android:layout_marginStart="6dp"
+                        android:src="@drawable/ic_chevron"
+                        android:tint="@color/muted_deep" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowRecord"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_setting_row"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_mic"
+                        android:tint="@color/text_dim" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/record_entry"
+                            android:textColor="@color/text"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/record_entry_desc"
+                            android:textColor="@color/muted"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
                         android:src="@drawable/ic_chevron"
                         android:tint="@color/muted_deep" />
                 </LinearLayout>
