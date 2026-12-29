@@ -24,6 +24,9 @@ public final class DialogLyricsBinding implements ViewBinding {
   public final TextView btnCloseLyrics;
 
   @NonNull
+  public final TextView btnSaveLyrics;
+
+  @NonNull
   public final TextView btnSearchLyrics;
 
   @NonNull
@@ -39,11 +42,12 @@ public final class DialogLyricsBinding implements ViewBinding {
   public final TextView tvLyricsTitle;
 
   private DialogLyricsBinding(@NonNull LinearLayout rootView, @NonNull TextView btnCloseLyrics,
-      @NonNull TextView btnSearchLyrics, @NonNull LinearLayout lyricsContainer,
-      @NonNull ScrollView scrollLyrics, @NonNull TextView tvLyricsMeta,
-      @NonNull TextView tvLyricsTitle) {
+      @NonNull TextView btnSaveLyrics, @NonNull TextView btnSearchLyrics,
+      @NonNull LinearLayout lyricsContainer, @NonNull ScrollView scrollLyrics,
+      @NonNull TextView tvLyricsMeta, @NonNull TextView tvLyricsTitle) {
     this.rootView = rootView;
     this.btnCloseLyrics = btnCloseLyrics;
+    this.btnSaveLyrics = btnSaveLyrics;
     this.btnSearchLyrics = btnSearchLyrics;
     this.lyricsContainer = lyricsContainer;
     this.scrollLyrics = scrollLyrics;
@@ -84,6 +88,12 @@ public final class DialogLyricsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnSaveLyrics;
+      TextView btnSaveLyrics = ViewBindings.findChildViewById(rootView, id);
+      if (btnSaveLyrics == null) {
+        break missingId;
+      }
+
       id = R.id.btnSearchLyrics;
       TextView btnSearchLyrics = ViewBindings.findChildViewById(rootView, id);
       if (btnSearchLyrics == null) {
@@ -114,8 +124,8 @@ public final class DialogLyricsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new DialogLyricsBinding((LinearLayout) rootView, btnCloseLyrics, btnSearchLyrics,
-          lyricsContainer, scrollLyrics, tvLyricsMeta, tvLyricsTitle);
+      return new DialogLyricsBinding((LinearLayout) rootView, btnCloseLyrics, btnSaveLyrics,
+          btnSearchLyrics, lyricsContainer, scrollLyrics, tvLyricsMeta, tvLyricsTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

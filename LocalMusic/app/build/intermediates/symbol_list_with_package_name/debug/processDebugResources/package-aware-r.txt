@@ -3287,6 +3287,7 @@ id btnRepeat
 id btnRescan
 id btnRestore
 id btnRestoreAll
+id btnSaveLyrics
 id btnSearch
 id btnSearchLyrics
 id buttonPanel
@@ -4082,8 +4083,14 @@ string icon_content_description
 string item_view_role_description
 string lyrics_close
 string lyrics_loading
+string lyrics_none_to_save
 string lyrics_not_found
 string lyrics_not_found_hint
+string lyrics_pick
+string lyrics_pick_title
+string lyrics_save
+string lyrics_save_failed
+string lyrics_saved
 string lyrics_search
 string lyrics_search_hint
 string m3_exceed_max_badge_text_suffix

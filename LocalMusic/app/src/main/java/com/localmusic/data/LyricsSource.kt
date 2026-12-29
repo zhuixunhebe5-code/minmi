@@ -59,6 +59,86 @@ object LyricsSource {
         return Lyrics(lines, "在线歌词 · lyrics.ovh", raw)
     }
 
+    /** 百度（千千音乐）候选列表，供手动选择匹配 */
+    data class Candidate(val songId: String, val title: String, val artist: String) {
+        val label: String get() = if (artist.isBlank()) title else "$title · $artist"
+    }
+
+    /** 百度音乐接口的固定参数 */
+    private const val BAIDU_BASE = "https://musicapi.taihe.com/v1/restserver/ting"
+    private const val BAIDU_COMMON =
+        "format=json&from=android&version=5.9.0.0&channel=0&app_id=16073360"
+
+    /** 关键词搜索百度曲库，返回可选的歌曲条目 */
+    fun searchBaidu(keyword: String): List<Candidate> {
+        val query = keyword.trim()
+        if (query.isEmpty()) return emptyList()
+        val url = "$BAIDU_BASE?method=baidu.ting.search.merge&query=${enc(query)}" +
+            "&page_no=1&page_size=15&type=1&$BAIDU_COMMON"
+        val body = runCatching { request(url, mapOf("Referer" to "https://music.taihe.com/")) }
+            .getOrNull() ?: return emptyList()
+        val result = runCatching { org.json.JSONObject(body).optJSONObject("result") }
+            .getOrNull() ?: return emptyList()
+        val song = result.optJSONObject("song") ?: return emptyList()
+        val array = song.optJSONArray("list") ?: return emptyList()
+
+        val candidates = mutableListOf<Candidate>()
+        for (i in 0 until array.length()) {
+            val item = array.optJSONObject(i) ?: continue
+            val id = item.optString("songid").ifBlank { item.optString("song_id") }
+            val title = item.optString("songname").ifBlank { item.optString("title") }
+            val artist = item.optString("artistname").ifBlank { item.optString("author") }
+            if (id.isNotBlank() && title.isNotBlank()) {
+                candidates.add(Candidate(id, title, artist))
+            }
+        }
+        return candidates
+    }
+
+    /** 按百度歌曲 ID 取歌词（含 LRC 时间戳） */
+    fun fetchBaidu(songId: String): Lyrics? {
+        val url = "$BAIDU_BASE?method=baidu.ting.song.lry&songid=${enc(songId)}&$BAIDU_COMMON"
+        val body = runCatching { request(url, mapOf("Referer" to "https://music.taihe.com/")) }
+            .getOrNull() ?: return null
+        val json = runCatching { org.json.JSONObject(body) }.getOrNull() ?: return null
+        val data = json.optJSONObject("result") ?: json
+        val lrc = data.optString("lrcContent")
+        val raw = lrc.ifBlank { data.optString("lyric") }
+        val lines = parse(raw)
+        if (lines.isEmpty()) return null
+        return Lyrics(lines, "百度歌词 · music.taihe.com", raw)
+    }
+
+    /**
+     * 综合搜索：先百度，再 lyrics.ovh，最后才放弃。
+     * keyword 形如「歌手 歌名」，也可只给歌名。
+     */
+    fun search(keyword: String): Lyrics? {
+        val text = keyword.trim()
+        if (text.isEmpty()) return null
+        val candidates = searchBaidu(text)
+        val first = candidates.firstOrNull()
+        if (first != null) {
+            val lyrics = fetchBaidu(first.songId)
+            if (lyrics != null) return lyrics
+        }
+        val parts = text.split(Regex("\\s+"), limit = 2)
+        val artist = if (parts.size > 1) parts[0] else ""
+        return fetch(artist, parts.last())
+    }
+
+    /** 把歌词保存到歌曲旁边的 .lrc / .txt，供其它播放器使用 */
+    fun saveBeside(song: Song, lyrics: Lyrics): String? {
+        if (song.path.isBlank()) return null
+        val base = song.path.substringBeforeLast('.')
+        val timed = lyrics.lines.any { it.timed }
+        val target = File(if (timed) "$base.lrc" else "$base.txt")
+        return runCatching {
+            target.writeText(lyrics.raw)
+            target.name
+        }.getOrNull()
+    }
+
     /** 去掉 (Live)、[Remix]、feat. 等后缀，提高匹配率 */
     fun cleanTitle(title: String): String = title
         .replace(Regex("[(（\\[【].*?[)）\\]】]"), " ")
@@ -69,7 +149,7 @@ object LyricsSource {
     private fun enc(segment: String): String =
         URLEncoder.encode(segment, "UTF-8").replace("+", "%20")
 
-    private fun request(url: String): String? {
+    private fun request(url: String, headers: Map<String, String> = emptyMap()): String? {
         val connection = URL(url).openConnection() as HttpURLConnection
         return try {
             connection.connectTimeout = 12000
@@ -77,6 +157,7 @@ object LyricsSource {
             connection.requestMethod = "GET"
             connection.setRequestProperty("User-Agent", "XianyuMusic/2.2 (Android)")
             connection.setRequestProperty("Accept", "application/json")
+            headers.forEach { (key, value) -> connection.setRequestProperty(key, value) }
             if (connection.responseCode !in 200..299) return null
             connection.inputStream.bufferedReader().use { it.readText() }
         } finally {

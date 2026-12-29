@@ -23,6 +23,12 @@
     <string name="pin_removed">已取消置顶</string>
     <string name="act_lyrics">歌词</string>
     <string name="lyrics_search">搜索歌词</string>
+    <string name="lyrics_save">保存歌词</string>
+    <string name="lyrics_saved">已保存到歌曲目录：%1$s</string>
+    <string name="lyrics_save_failed">保存失败，可能没有写入该目录的权限</string>
+    <string name="lyrics_none_to_save">还没有匹配到歌词</string>
+    <string name="lyrics_pick">百度搜索到多首歌曲，请选择</string>
+    <string name="lyrics_pick_title">选择歌曲</string>
     <string name="lyrics_close">关闭</string>
     <string name="lyrics_loading">正在搜索歌词…</string>
     <string name="lyrics_not_found">没有找到匹配的歌词</string>
@@ -60,7 +66,7 @@
     <string name="set_rescan">重新扫描全部音频</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_hidden_count">%1$d 首</string>
-    <string name="set_about">咸鱼音乐 v2.2 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v2.3 · 扫描手机全部音频，全部数据留在本机</string>
 
     <string name="online_title">在线音乐</string>
     <string name="online_search">搜索</string>

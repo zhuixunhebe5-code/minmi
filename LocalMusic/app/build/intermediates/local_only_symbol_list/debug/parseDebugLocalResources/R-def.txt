@@ -95,6 +95,7 @@ id btnRepeat
 id btnRescan
 id btnRestore
 id btnRestoreAll
+id btnSaveLyrics
 id btnSearch
 id btnSearchLyrics
 id chipAll
@@ -224,8 +225,14 @@ string hidden_restore_all
 string hidden_title
 string lyrics_close
 string lyrics_loading
+string lyrics_none_to_save
 string lyrics_not_found
 string lyrics_not_found_hint
+string lyrics_pick
+string lyrics_pick_title
+string lyrics_save
+string lyrics_save_failed
+string lyrics_saved
 string lyrics_search
 string lyrics_search_hint
 string online_download
