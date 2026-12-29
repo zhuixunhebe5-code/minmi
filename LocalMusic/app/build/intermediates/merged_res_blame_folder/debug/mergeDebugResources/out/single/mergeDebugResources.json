@@ -1,0 +1,242 @@
+[
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_app.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_app.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_dialog_song_sheet.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/dialog_song_sheet.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_handle.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_handle.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_repeat_one.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_repeat_one.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_song_active.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_song_active.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_repeat.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_repeat.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_plus.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_plus.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_btn_accent.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_btn_accent.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_activity_main.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_cover4.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_cover4.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_activity_player.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_player.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_activity_folder.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_folder.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_thumb_seek.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/thumb_seek.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_next.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_next.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_badge.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_badge.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_hint.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_hint.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_refresh.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_refresh.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_seek.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_seek.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_row_new.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_row_new.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-37:/layout_activity_main.xml.flat",
+        "source": "com.localmusic.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-37:/layout_activity_hidden.xml.flat",
+        "source": "com.localmusic.app-main-39:/layout/activity_hidden.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_hide.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_hide.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_chevron.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_chevron.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_item_folder.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/item_folder.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_more.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_more.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_cover3.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_cover3.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_item_song.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/item_song.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_sheet.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_sheet.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_folder.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_folder.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_check.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_check.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_cover_gray.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_cover_gray.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_chip.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_chip.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_cover2.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_cover2.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_list_add.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_list_add.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_mini.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_mini.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_activity_hidden.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_hidden.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_cover6.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_cover6.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_pause.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_pause.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_shuffle.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_shuffle.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_search.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_search.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_cover1.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_cover1.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_nav.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_nav.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_close.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_close.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_back.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_settings.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_songs.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_songs.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_music.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_music.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_view_mini_player.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/view_mini_player.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_play_circle.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_play_circle.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_prev.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_prev.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_chip_active.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_chip_active.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_restore.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_restore.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_search.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_search.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_setting_row.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_setting_row.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_cover5.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_cover5.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_play.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-37:/layout_activity_folder.xml.flat",
+        "source": "com.localmusic.app-main-39:/layout/activity_folder.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_item_hidden.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/item_hidden.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_info.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_info.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-37:/layout_activity_player.xml.flat",
+        "source": "com.localmusic.app-main-39:/layout/activity_player.xml"
+    }
+]
