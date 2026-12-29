@@ -137,8 +137,17 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
             startActivity(Intent(this, PlayerActivity::class.java))
         }
 
+        // 沿用上次扫描的数据库，有缓存就不再自动扫描
+        MusicCache.load(this)
         if (hasAudioPermission()) {
-            startScan()
+            if (MusicCache.scanned) {
+                allSongs = MusicCache.songs
+                applyFilter()
+                refreshFolders()
+                updateSettings()
+            } else {
+                startScan()
+            }
         } else {
             showEmpty(getString(R.string.permission_needed), true)
             requestPermissions()

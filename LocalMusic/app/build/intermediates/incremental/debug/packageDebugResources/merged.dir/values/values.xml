@@ -90,7 +90,7 @@
     <string name="scan_progress">全盘扫描中：已检查 %1$d 个文件 · 已收录 %2$d 首</string>
     <string name="scanning">正在扫描手机音频…</string>
     <string name="search_hint">搜索歌曲、歌手</string>
-    <string name="set_about">咸鱼音乐 v2.0 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v2.1 · 扫描手机全部音频，全部数据留在本机</string>
     <string name="set_hidden_count">%1$d 首</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_min_duration">最短时长</string>

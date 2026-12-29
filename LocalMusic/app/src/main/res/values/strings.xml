@@ -53,7 +53,7 @@
     <string name="set_rescan">重新扫描全部音频</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_hidden_count">%1$d 首</string>
-    <string name="set_about">咸鱼音乐 v2.0 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v2.1 · 扫描手机全部音频，全部数据留在本机</string>
 
     <string name="online_title">在线音乐</string>
     <string name="online_search">搜索</string>

@@ -163,6 +163,7 @@ object SongActions {
                 if (updated == null) {
                     Toast.makeText(activity, R.string.rename_failed, Toast.LENGTH_SHORT).show()
                 } else {
+                    Store.setTitleOverride(activity, song.id, newTitle)
                     MusicCache.patch(song.id) { updated }
                     Toast.makeText(
                         activity,

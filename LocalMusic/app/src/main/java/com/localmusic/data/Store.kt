@@ -17,6 +17,8 @@ object Store {
     private const val KEY_MIN_SECONDS = "min_seconds"
     private const val KEY_PINNED = "pinned_ids"
     private const val KEY_ORDER = "song_order"
+    private const val KEY_TITLES = "title_overrides"
+    private const val SEP = "\u0001"
 
     const val DEFAULT_MIN_SECONDS = 20L
 
@@ -154,6 +156,27 @@ object Store {
 
     fun saveOrder(context: Context, ids: List<Long>) {
         prefs(context).edit().putString(KEY_ORDER, ids.joinToString(",")).apply()
+    }
+
+    // ---------------- 自定义歌曲名 ----------------
+
+    /** 重命名后记录的自定义名称，重新扫描时也优先显示 */
+    fun titleOverrides(context: Context): Map<Long, String> =
+        prefs(context).getStringSet(KEY_TITLES, emptySet()).orEmpty()
+            .mapNotNull { entry ->
+                val index = entry.indexOf(SEP)
+                if (index <= 0) return@mapNotNull null
+                val id = entry.substring(0, index).toLongOrNull() ?: return@mapNotNull null
+                id to entry.substring(index + 1)
+            }
+            .toMap()
+
+    fun setTitleOverride(context: Context, id: Long, title: String) {
+        val set = prefs(context).getStringSet(KEY_TITLES, emptySet()).orEmpty()
+            .filterNot { it.substringBefore(SEP).toLongOrNull() == id }
+            .toMutableSet()
+        set.add("$id$SEP$title")
+        prefs(context).edit().putStringSet(KEY_TITLES, set).apply()
     }
 
     // ---------------- 文件夹（虚拟分组） ----------------
