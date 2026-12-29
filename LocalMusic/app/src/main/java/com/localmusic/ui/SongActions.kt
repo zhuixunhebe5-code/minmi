@@ -162,25 +162,52 @@ object SongActions {
             .show()
     }
 
-    /** 媒体库条目改标题；文件系统扫到的文件直接改文件名 */
+    /**
+     * 重命名：
+     * 1) 媒体库条目优先改 DISPLAY_NAME（自己创建的录音/下载文件可直接改文件名，且 ID 不变）
+     * 2) 改不了文件名时退化为只改标题
+     * 3) 文件系统里的文件（file://）直接重命名文件
+     */
     private fun performRename(context: Context, song: Song, newTitle: String): Song? {
         if (song.uri.startsWith("content://")) {
+            val uri = Uri.parse(song.uri)
+            val newFileName = buildFileName(newTitle, song.path)
             val values = ContentValues().apply {
                 put(MediaStore.Audio.Media.TITLE, newTitle)
+                put(MediaStore.Audio.Media.DISPLAY_NAME, newFileName)
             }
-            val changed = runCatching {
-                context.contentResolver.update(Uri.parse(song.uri), values, null, null)
+            val renamed = runCatching {
+                context.contentResolver.update(uri, values, null, null)
             }.getOrDefault(0)
-            return if (changed > 0) song.copy(title = newTitle) else null
+
+            if (renamed > 0) {
+                val actualName = queryDisplayName(context, uri) ?: newFileName
+                val parent = song.path.substringBeforeLast('/', "")
+                return song.copy(
+                    title = newTitle,
+                    path = if (parent.isBlank()) song.path else "$parent/$actualName"
+                )
+            }
+
+            // 没有改文件名的权限，至少改显示标题
+            val titleOnly = runCatching {
+                context.contentResolver.update(
+                    uri,
+                    ContentValues().apply { put(MediaStore.Audio.Media.TITLE, newTitle) },
+                    null,
+                    null
+                )
+            }.getOrDefault(0)
+            if (titleOnly > 0) {
+                Toast.makeText(context, R.string.rename_title_only, Toast.LENGTH_LONG).show()
+                return song.copy(title = newTitle)
+            }
+            return null
         }
 
         val file = File(song.path)
         if (!file.exists()) return null
-        val extension = file.extension
-        val target = File(
-            file.parentFile,
-            if (extension.isBlank()) newTitle else "$newTitle.$extension"
-        )
+        val target = File(file.parentFile, buildFileName(newTitle, song.path))
         if (target.exists()) {
             Toast.makeText(context, R.string.rename_exists, Toast.LENGTH_SHORT).show()
             return null
@@ -193,6 +220,22 @@ object SongActions {
             uri = Uri.fromFile(target).toString()
         )
     }
+
+    private fun buildFileName(newTitle: String, oldPath: String): String {
+        val extension = oldPath.substringAfterLast('/', "")
+            .substringAfterLast('.', "")
+        return if (extension.isBlank()) newTitle else "$newTitle.$extension"
+    }
+
+    private fun queryDisplayName(context: Context, uri: Uri): String? = runCatching {
+        context.contentResolver.query(
+            uri,
+            arrayOf(MediaStore.Audio.Media.DISPLAY_NAME),
+            null,
+            null,
+            null
+        )?.use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+    }.getOrNull()
 
     fun promptCreateFolder(activity: Activity, onCreated: (String?) -> Unit) {        val input = EditText(activity).apply {
             hint = "文件夹名称"

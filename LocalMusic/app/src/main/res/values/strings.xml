@@ -24,6 +24,7 @@
     <string name="rename_exists">同名文件已存在</string>
     <string name="rename_failed">重命名失败，可能没有权限</string>
     <string name="rename_done">已重命名为「%1$s」</string>
+    <string name="rename_title_only">已修改显示名称；没有改文件名的权限，文件名保持不变</string>
     <string name="act_info">查看文件信息</string>
 
     <string name="folder_new">新建文件夹</string>
@@ -47,7 +48,7 @@
     <string name="set_rescan">重新扫描全部音频</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_hidden_count">%1$d 首</string>
-    <string name="set_about">咸鱼音乐 v1.7 · 扫描手机全部音频，全部数据留在本机</string>
+    <string name="set_about">咸鱼音乐 v1.8 · 扫描手机全部音频，全部数据留在本机</string>
 
     <string name="online_title">在线音乐</string>
     <string name="online_search">搜索</string>

@@ -4197,6 +4197,7 @@ string rename_exists
 string rename_failed
 string rename_hint
 string rename_title
+string rename_title_only
 string repeat_all
 string repeat_off
 string repeat_one
