@@ -1,8 +1,12 @@
 package com.localmusic.ui
 
 import android.app.Activity
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.media.MediaScannerConnection
+import android.net.Uri
+import android.provider.MediaStore
 import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -10,10 +14,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.localmusic.R
+import com.localmusic.data.MusicCache
 import com.localmusic.data.Song
 import com.localmusic.data.Store
 import com.localmusic.databinding.DialogSongSheetBinding
 import com.localmusic.player.PlayerService
+import java.io.File
 
 /** 歌曲的通用操作：播放、加入文件夹、隐藏、查看信息 */
 object SongActions {
@@ -43,6 +49,10 @@ object SongActions {
         binding.rowFolder.setOnClickListener {
             dialog.dismiss()
             pickFolders(activity, song, onChanged)
+        }
+        binding.rowRename.setOnClickListener {
+            dialog.dismiss()
+            rename(activity, song, onChanged)
         }
         binding.rowHide.setOnClickListener {
             dialog.dismiss()
@@ -110,8 +120,81 @@ object SongActions {
             .show()
     }
 
-    fun promptCreateFolder(activity: Activity, onCreated: (String?) -> Unit) {
+    fun rename(activity: Activity, song: Song, onChanged: () -> Unit) {
         val input = EditText(activity).apply {
+            setText(song.title)
+            setSelection(song.title.length)
+            hint = activity.getString(R.string.rename_hint)
+            inputType = InputType.TYPE_CLASS_TEXT
+            setSingleLine()
+            setTextColor(activity.getColor(R.color.text))
+            setHintTextColor(activity.getColor(R.color.muted))
+        }
+        val container = FrameLayout(activity).apply {
+            setPadding(56, 24, 56, 0)
+            addView(input)
+        }
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.rename_title)
+            .setView(container)
+            .setPositiveButton("确定") { _, _ ->
+                val newTitle = input.text.toString().trim()
+                if (newTitle.isEmpty()) {
+                    Toast.makeText(activity, R.string.rename_empty, Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+                if (newTitle == song.title) return@setPositiveButton
+
+                val updated = performRename(activity, song, newTitle)
+                if (updated == null) {
+                    Toast.makeText(activity, R.string.rename_failed, Toast.LENGTH_SHORT).show()
+                } else {
+                    MusicCache.patch(song.id) { updated }
+                    Toast.makeText(
+                        activity,
+                        activity.getString(R.string.rename_done, newTitle),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    onChanged()
+                }
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    /** 媒体库条目改标题；文件系统扫到的文件直接改文件名 */
+    private fun performRename(context: Context, song: Song, newTitle: String): Song? {
+        if (song.uri.startsWith("content://")) {
+            val values = ContentValues().apply {
+                put(MediaStore.Audio.Media.TITLE, newTitle)
+            }
+            val changed = runCatching {
+                context.contentResolver.update(Uri.parse(song.uri), values, null, null)
+            }.getOrDefault(0)
+            return if (changed > 0) song.copy(title = newTitle) else null
+        }
+
+        val file = File(song.path)
+        if (!file.exists()) return null
+        val extension = file.extension
+        val target = File(
+            file.parentFile,
+            if (extension.isBlank()) newTitle else "$newTitle.$extension"
+        )
+        if (target.exists()) {
+            Toast.makeText(context, R.string.rename_exists, Toast.LENGTH_SHORT).show()
+            return null
+        }
+        if (!file.renameTo(target)) return null
+        MediaScannerConnection.scanFile(context, arrayOf(target.absolutePath), null, null)
+        return song.copy(
+            title = newTitle,
+            path = target.absolutePath,
+            uri = Uri.fromFile(target).toString()
+        )
+    }
+
+    fun promptCreateFolder(activity: Activity, onCreated: (String?) -> Unit) {        val input = EditText(activity).apply {
             hint = "文件夹名称"
             inputType = InputType.TYPE_CLASS_TEXT
             setSingleLine()

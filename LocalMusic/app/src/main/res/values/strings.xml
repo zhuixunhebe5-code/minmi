@@ -17,6 +17,13 @@
     <string name="act_add_folder">加入文件夹</string>
     <string name="act_hide">隐藏此文件</string>
     <string name="act_hide_desc">从列表中移除，文件仍保留在手机中</string>
+    <string name="act_rename">重命名</string>
+    <string name="rename_title">重命名歌曲</string>
+    <string name="rename_hint">新的歌曲名称</string>
+    <string name="rename_empty">名称不能为空</string>
+    <string name="rename_exists">同名文件已存在</string>
+    <string name="rename_failed">重命名失败，可能没有权限</string>
+    <string name="rename_done">已重命名为「%1$s」</string>
     <string name="act_info">查看文件信息</string>
 
     <string name="folder_new">新建文件夹</string>

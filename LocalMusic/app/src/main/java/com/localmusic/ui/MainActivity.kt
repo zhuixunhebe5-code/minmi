@@ -317,6 +317,7 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
     }
 
     private fun afterSongChanged() {
+        if (MusicCache.scanned) allSongs = MusicCache.songs
         applyFilter()
         refreshFolders()
         updateSettings()

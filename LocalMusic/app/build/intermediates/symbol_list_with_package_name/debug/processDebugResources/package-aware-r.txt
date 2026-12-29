@@ -3057,6 +3057,7 @@ drawable ic_clear_black_24
 drawable ic_clock_black_24dp
 drawable ic_close
 drawable ic_download
+drawable ic_edit
 drawable ic_folder
 drawable ic_hide
 drawable ic_info
@@ -3593,6 +3594,7 @@ id rowMinDuration
 id rowOnline
 id rowPlay
 id rowRecord
+id rowRename
 id rowRescan
 id row_index_key
 id rvFolders
@@ -4011,6 +4013,7 @@ string act_hide
 string act_hide_desc
 string act_info
 string act_play
+string act_rename
 string all_files_desc
 string all_files_dialog_msg
 string all_files_dialog_title
@@ -4188,6 +4191,12 @@ string record_start_hint
 string record_system_hint
 string record_system_recording
 string record_title
+string rename_done
+string rename_empty
+string rename_exists
+string rename_failed
+string rename_hint
+string rename_title
 string repeat_all
 string repeat_off
 string repeat_one

@@ -68,6 +68,11 @@ object MusicCache {
         ) { list -> update(list) }
     }
 
+    /** 就地更新缓存中的某首歌（如重命名后） */
+    fun patch(id: Long, transform: (Song) -> Song) {
+        songs = songs.map { if (it.id == id) transform(it) else it }
+    }
+
     fun byIds(ids: Set<Long>): List<Song> {
         if (ids.isEmpty()) return emptyList()
         return songs.filter { ids.contains(it.id) }

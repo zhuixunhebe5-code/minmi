@@ -102,6 +102,31 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/rowRename"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
+
+        <ImageView
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:src="@drawable/ic_edit"
+            android:tint="@color/text_dim" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:text="@string/act_rename"
+            android:textColor="@color/text"
+            android:textSize="14.5sp" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/rowFolder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -36,6 +36,9 @@ public final class DialogSongSheetBinding implements ViewBinding {
   public final LinearLayout rowPlay;
 
   @NonNull
+  public final LinearLayout rowRename;
+
+  @NonNull
   public final TextView tvPath;
 
   @NonNull
@@ -46,14 +49,15 @@ public final class DialogSongSheetBinding implements ViewBinding {
 
   private DialogSongSheetBinding(@NonNull LinearLayout rootView, @NonNull ImageView ivCover,
       @NonNull LinearLayout rowFolder, @NonNull LinearLayout rowHide, @NonNull LinearLayout rowInfo,
-      @NonNull LinearLayout rowPlay, @NonNull TextView tvPath, @NonNull TextView tvSub,
-      @NonNull TextView tvTitle) {
+      @NonNull LinearLayout rowPlay, @NonNull LinearLayout rowRename, @NonNull TextView tvPath,
+      @NonNull TextView tvSub, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.ivCover = ivCover;
     this.rowFolder = rowFolder;
     this.rowHide = rowHide;
     this.rowInfo = rowInfo;
     this.rowPlay = rowPlay;
+    this.rowRename = rowRename;
     this.tvPath = tvPath;
     this.tvSub = tvSub;
     this.tvTitle = tvTitle;
@@ -116,6 +120,12 @@ public final class DialogSongSheetBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.rowRename;
+      LinearLayout rowRename = ViewBindings.findChildViewById(rootView, id);
+      if (rowRename == null) {
+        break missingId;
+      }
+
       id = R.id.tvPath;
       TextView tvPath = ViewBindings.findChildViewById(rootView, id);
       if (tvPath == null) {
@@ -135,7 +145,7 @@ public final class DialogSongSheetBinding implements ViewBinding {
       }
 
       return new DialogSongSheetBinding((LinearLayout) rootView, ivCover, rowFolder, rowHide,
-          rowInfo, rowPlay, tvPath, tvSub, tvTitle);
+          rowInfo, rowPlay, rowRename, tvPath, tvSub, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
