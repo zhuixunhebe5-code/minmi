@@ -32,7 +32,7 @@
     <string name="all_files_granted">已授予</string>
     <string name="all_files_later">以后再说</string>
     <string name="all_files_not_granted">未授予 · 点击开启</string>
-    <string name="app_name">本地音乐</string>
+    <string name="app_name">咸鱼音乐</string>
     <string name="folder_done">完成</string>
     <string name="folder_empty">还没有文件夹，点击上方「新建文件夹」创建</string>
     <string name="folder_new">新建文件夹</string>
@@ -84,7 +84,7 @@
     <string name="scan_progress">全盘扫描中：已检查 %1$d 个文件 · 已收录 %2$d 首</string>
     <string name="scanning">正在扫描手机音频…</string>
     <string name="search_hint">搜索歌曲、歌手</string>
-    <string name="set_about">本地音乐 v1.0 · 扫描手机本地音频，无广告、无联网</string>
+    <string name="set_about">咸鱼音乐 v1.7 · 扫描手机全部音频，全部数据留在本机</string>
     <string name="set_hidden_count">%1$d 首</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_min_duration">最短时长</string>

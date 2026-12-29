@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">本地音乐</string>
+    <string name="app_name">咸鱼音乐</string>
 
     <string name="tab_songs">歌曲</string>
     <string name="tab_folders">文件夹</string>
@@ -47,7 +47,7 @@
     <string name="set_rescan">重新扫描全部音频</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_hidden_count">%1$d 首</string>
-    <string name="set_about">本地音乐 v1.0 · 扫描手机本地音频，无广告、无联网</string>
+    <string name="set_about">咸鱼音乐 v1.7 · 扫描手机全部音频，全部数据留在本机</string>
 
     <string name="online_title">在线音乐</string>
     <string name="online_search">搜索</string>

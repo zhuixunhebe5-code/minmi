@@ -315,7 +315,7 @@ class PlayerService : Service(), MediaPlayer.OnCompletionListener {
 
         val builder = NotificationCompat.Builder(this, App.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_music)
-            .setContentTitle(song?.title ?: "本地音乐")
+            .setContentTitle(song?.title ?: "咸鱼音乐")
             .setContentText(song?.artist ?: "未在播放")
             .setContentIntent(openIntent)
             .setOngoing(isPlaying)

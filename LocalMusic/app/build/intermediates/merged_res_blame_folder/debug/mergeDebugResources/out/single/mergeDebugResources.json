@@ -4,10 +4,6 @@
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_app.xml"
     },
     {
-        "merged": "com.localmusic.app-debug-37:/layout_dialog_song_sheet.xml.flat",
-        "source": "com.localmusic.app-main-39:/layout/dialog_song_sheet.xml"
-    },
-    {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_mic.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_mic.xml"
     },
@@ -92,12 +88,20 @@
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/bg_row_new.xml"
     },
     {
+        "merged": "com.localmusic.app-debug-37:/layout_activity_main.xml.flat",
+        "source": "com.localmusic.app-main-39:/layout/activity_main.xml"
+    },
+    {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_hide.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_hide.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_chevron.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_chevron.xml"
+    },
+    {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_edit.xml.flat",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_edit.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/layout_item_folder.xml.flat",
@@ -146,10 +150,6 @@
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_ic_list_add.xml.flat",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/drawable/ic_list_add.xml"
-    },
-    {
-        "merged": "com.localmusic.app-debug-37:/drawable_ic_edit.xml.flat",
-        "source": "com.localmusic.app-main-39:/drawable/ic_edit.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-debug-37:/drawable_bg_level_bar.xml.flat",

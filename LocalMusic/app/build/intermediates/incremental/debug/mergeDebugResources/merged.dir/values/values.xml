@@ -2011,7 +2011,7 @@
     <string name="all_files_later">以后再说</string>
     <string name="all_files_not_granted">未授予 · 点击开启</string>
     <string name="androidx_startup" translatable="false">androidx.startup</string>
-    <string name="app_name">本地音乐</string>
+    <string name="app_name">咸鱼音乐</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string description="A description of an accessibility action to collapse the bottom sheet [CHAR LIMIT=NONE]" name="bottomsheet_action_collapse">Collapse the bottom sheet</string>
@@ -2208,7 +2208,7 @@
   </string>
     <string description="Content description for the X button to clear text [CHAR_LIMIT=NONE]" name="searchview_clear_text_content_description">Clear text</string>
     <string description="Content description for the navigation button to return to the previous screen [CHAR_LIMIT=NONE]" name="searchview_navigation_content_description">Back</string>
-    <string name="set_about">本地音乐 v1.0 · 扫描手机本地音频，无广告、无联网</string>
+    <string name="set_about">咸鱼音乐 v1.7 · 扫描手机全部音频，全部数据留在本机</string>
     <string name="set_hidden_count">%1$d 首</string>
     <string name="set_hidden_entry">已隐藏的音乐</string>
     <string name="set_min_duration">最短时长</string>
