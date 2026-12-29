@@ -68,6 +68,12 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
 
         binding.btnRescan.setOnClickListener { startScan() }
         binding.btnGrant.setOnClickListener { requestPermissions() }
+        binding.btnOnline.setOnClickListener {
+            startActivity(Intent(this, OnlineActivity::class.java))
+        }
+        binding.rowOnline.setOnClickListener {
+            startActivity(Intent(this, OnlineActivity::class.java))
+        }
 
         binding.chipAll.setOnClickListener { selectRecent(false) }
         binding.chipRecent.setOnClickListener { selectRecent(true) }
@@ -133,6 +139,9 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         if (MusicCache.scanned) {
             allSongs = MusicCache.songs
             applyFilter()
+        } else if (hasAudioPermission() && !MusicCache.scanning) {
+            // 下载了新歌或缓存被清空时自动重扫
+            startScan()
         }
         refreshFolders()
         updateSettings()

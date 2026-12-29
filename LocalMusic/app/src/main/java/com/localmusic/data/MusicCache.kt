@@ -13,11 +13,22 @@ object MusicCache {
     var scanned: Boolean = false
         private set
 
-    fun update(list: List<Song>) {
+    @Volatile
+    var scanning: Boolean = false
+        private set
+
+    private val pending = mutableListOf<(List<Song>) -> Unit>()
+
+    private fun update(list: List<Song>) {
         songs = list
         scanned = true
+        scanning = false
+        val callbacks = pending.toList()
+        pending.clear()
+        callbacks.forEach { it(list) }
     }
 
+    /** 数据可能过期（如下载了新文件），下次进入列表时重新扫描 */
     fun clear() {
         songs = emptyList()
         scanned = false
@@ -28,17 +39,18 @@ object MusicCache {
             callback(songs)
             return
         }
-        MusicRepository.scan(context, minMs) { list ->
-            update(list)
-            callback(list)
-        }
+        enqueueScan(context, minMs, callback)
     }
 
     fun rescan(context: Context, minMs: Long, callback: (List<Song>) -> Unit) {
-        MusicRepository.scan(context, minMs) { list ->
-            update(list)
-            callback(list)
-        }
+        enqueueScan(context, minMs, callback)
+    }
+
+    private fun enqueueScan(context: Context, minMs: Long, callback: (List<Song>) -> Unit) {
+        pending.add(callback)
+        if (scanning) return
+        scanning = true
+        MusicRepository.scan(context, minMs) { list -> update(list) }
     }
 
     fun byIds(ids: Set<Long>): List<Song> {

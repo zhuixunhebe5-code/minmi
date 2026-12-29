@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#8B7CFF</color>
+    <color name="accent2">#FF6B9D</color>
+    <color name="accent_dark">#6F5DE8</color>
+    <color name="accent_soft">#2E8B7CFF</color>
+    <color name="bg">#0B0B0F</color>
+    <color name="danger">#FF7D92</color>
+    <color name="line">#14FFFFFF</color>
+    <color name="line_strong">#1FFFFFFF</color>
+    <color name="muted">#8B8B9C</color>
+    <color name="muted_deep">#5E5E70</color>
+    <color name="ok">#4ADE80</color>
+    <color name="surface">#15151C</color>
+    <color name="surface2">#1E1E28</color>
+    <color name="surface3">#282833</color>
+    <color name="text">#F1F1F6</color>
+    <color name="text_dim">#C9C9D8</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFF</color>
+    <string name="act_add_folder">加入文件夹</string>
+    <string name="act_hide">隐藏此文件</string>
+    <string name="act_hide_desc">从列表中移除，文件仍保留在手机中</string>
+    <string name="act_info">查看文件信息</string>
+    <string name="act_play">立即播放</string>
+    <string name="app_name">本地音乐</string>
+    <string name="folder_done">完成</string>
+    <string name="folder_empty">还没有文件夹，点击上方「新建文件夹」创建</string>
+    <string name="folder_new">新建文件夹</string>
+    <string name="folder_pick_title">加入文件夹</string>
+    <string name="folder_remove">移出文件夹</string>
+    <string name="grant">去授权</string>
+    <string name="hidden_empty">没有已隐藏的歌曲</string>
+    <string name="hidden_hint">共 %1$d 首已隐藏。隐藏只会从列表中移除，不会删除手机中的文件。</string>
+    <string name="hidden_restore">恢复</string>
+    <string name="hidden_restore_all">全部恢复</string>
+    <string name="hidden_title">已隐藏的音乐</string>
+    <string name="online_download">下载</string>
+    <string name="online_empty">尚无结果，输入关键词后点「搜索」</string>
+    <string name="online_entry">在线搜索与下载</string>
+    <string name="online_hint">曲库来自 Internet Archive 的公共领域 / CC 授权音频，可直接搜索下载；也可以粘贴任意音频直链（mp3/m4a/ogg/flac）。下载后保存在「音乐/本地音乐」并自动入库。</string>
+    <string name="online_hint_short">搜索免费授权音频，或粘贴音频直链</string>
+    <string name="online_no_result">没有搜索到相关音频，换个关键词试试</string>
+    <string name="online_search">搜索</string>
+    <string name="online_search_hint">搜索歌曲关键词，或粘贴音频直链</string>
+    <string name="online_title">在线音乐</string>
+    <string name="permission_needed">需要读取音频权限才能扫描本地音乐</string>
+    <string name="play_all">播放全部</string>
+    <string name="repeat_all">列表循环</string>
+    <string name="repeat_off">顺序播放</string>
+    <string name="repeat_one">单曲循环</string>
+    <string name="scan_empty">没有找到时长超过 %1$d 秒的音频文件</string>
+    <string name="scanning">正在扫描手机音频…</string>
+    <string name="search_hint">搜索歌曲、歌手</string>
+    <string name="set_about">本地音乐 v1.0 · 扫描手机本地音频，无广告、无联网</string>
+    <string name="set_hidden_count">%1$d 首</string>
+    <string name="set_hidden_entry">已隐藏的音乐</string>
+    <string name="set_min_duration">最短时长</string>
+    <string name="set_min_duration_desc">只收录时长不短于 %1$d 秒的音频</string>
+    <string name="set_rescan">重新扫描全部音频</string>
+    <string name="tab_folders">文件夹</string>
+    <string name="tab_settings">设置</string>
+    <string name="tab_songs">歌曲</string>
+    <style name="Theme.LocalMusic" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/accent2</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.LocalMusic.BottomSheet</item>
+    </style>
+    <style name="Theme.LocalMusic.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.LocalMusic.BottomSheet</item>
+    </style>
+    <style name="Widget.LocalMusic.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface</item>
+    </style>
+</resources>

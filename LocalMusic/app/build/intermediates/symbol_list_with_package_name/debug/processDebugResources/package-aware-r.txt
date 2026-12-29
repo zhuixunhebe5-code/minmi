@@ -3054,6 +3054,7 @@ drawable ic_chevron
 drawable ic_clear_black_24
 drawable ic_clock_black_24dp
 drawable ic_close
+drawable ic_download
 drawable ic_folder
 drawable ic_hide
 drawable ic_info
@@ -3263,9 +3264,11 @@ id bounceEnd
 id bounceStart
 id btnBack
 id btnClear
+id btnDownload
 id btnGrant
 id btnMore
 id btnNext
+id btnOnline
 id btnPlay
 id btnPrev
 id btnRemove
@@ -3273,6 +3276,7 @@ id btnRepeat
 id btnRescan
 id btnRestore
 id btnRestoreAll
+id btnSearch
 id buttonPanel
 id cache_measures
 id callMeasure
@@ -3362,6 +3366,7 @@ id end_padder
 id enterAlways
 id enterAlwaysCollapsed
 id escape
+id etQuery
 id etSearch
 id exitUntilCollapsed
 id expand_activities_button
@@ -3560,6 +3565,7 @@ id pooling_container_listener_holder_tag
 id position
 id postLayout
 id pressed
+id progress
 id progress_circular
 id progress_horizontal
 id radio
@@ -3577,10 +3583,12 @@ id rowHidden
 id rowHide
 id rowInfo
 id rowMinDuration
+id rowOnline
 id rowPlay
 id rowRescan
 id row_index_key
 id rvFolders
+id rvResults
 id rvSongs
 id save_non_transition_alpha
 id save_overlay_view
@@ -3714,6 +3722,7 @@ id tvName
 id tvPath
 id tvPos
 id tvScanInfo
+id tvStatus
 id tvSub
 id tvTabFolders
 id tvTabSettings
@@ -3860,6 +3869,7 @@ layout abc_tooltip
 layout activity_folder
 layout activity_hidden
 layout activity_main
+layout activity_online
 layout activity_player
 layout custom_dialog
 layout design_bottom_navigation_item
@@ -3882,6 +3892,7 @@ layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
 layout item_folder
 layout item_hidden
+layout item_online
 layout item_song
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
@@ -4126,6 +4137,15 @@ string mtrl_switch_track_decoration_path
 string mtrl_switch_track_path
 string mtrl_timepicker_cancel
 string mtrl_timepicker_confirm
+string online_download
+string online_empty
+string online_entry
+string online_hint
+string online_hint_short
+string online_no_result
+string online_search
+string online_search_hint
+string online_title
 string password_toggle_content_description
 string path_password_eye
 string path_password_eye_mask_strike_through
