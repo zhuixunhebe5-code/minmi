@@ -2,9 +2,11 @@ package com.localmusic.ui
 
 import android.Manifest
 import android.content.ContentValues
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.MediaRecorder
 import android.media.MediaScannerConnection
+import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -22,44 +24,102 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.localmusic.R
+import com.localmusic.data.CaptureState
 import com.localmusic.data.MusicCache
 import com.localmusic.databinding.ActivityRecordBinding
+import com.localmusic.player.CaptureService
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** 麦克风录音，保存到「音乐/本地音乐/录音」，结束后自动入库 */
+/**
+ * 录音页面，两种音源：
+ * 1) 系统播放声音（MediaProjection 内录，Android 10+）
+ * 2) 麦克风
+ */
 class RecordActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRecordBinding
+    private val handler = Handler(Looper.getMainLooper())
+    private val bars = mutableListOf<View>()
+
+    // 麦克风录制状态
     private var recorder: MediaRecorder? = null
     private var pfd: ParcelFileDescriptor? = null
     private var pendingUri: Uri? = null
     private var pendingFile: File? = null
     private var pendingName: String = ""
-    private var recording = false
+    private var recordingMic = false
     private var startedAt = 0L
 
-    private val bars = mutableListOf<View>()
+    // 系统内录状态
+    private var systemMode = true
+    private var systemRecording = false
 
-    private val handler = Handler(Looper.getMainLooper())
+    private var pendingGrant: (() -> Unit)? = null
+
+    private val projectionManager: MediaProjectionManager by lazy {
+        getSystemService(MediaProjectionManager::class.java)
+    }
+
     private val ticker = object : Runnable {
         override fun run() {
-            if (!recording) return
+            if (!recordingMic) return
             updateLevels()
             handler.postDelayed(this, 100)
         }
     }
 
+    /** 轮询系统内录状态 */
+    private val watcher = object : Runnable {
+        override fun run() {
+            if (CaptureState.recording) {
+                binding.tvTimer.text =
+                    formatTime(SystemClock.elapsedRealtime() - CaptureState.startedAt)
+                handler.postDelayed(this, 100)
+                return
+            }
+            if (systemRecording) {
+                systemRecording = false
+                CaptureState.savedName?.let { toast(getString(R.string.record_saved, it)) }
+                CaptureState.error?.let { toast(it) }
+                resetUi()
+            }
+        }
+    }
+
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
-    ) { result ->
-        val granted = result[Manifest.permission.RECORD_AUDIO] != false &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) ==
+    ) {
+        val action = pendingGrant
+        pendingGrant = null
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
-        if (granted) startRecording()
-        else toast(getString(R.string.record_need_permission))
+        ) {
+            action?.invoke()
+        } else {
+            toast(getString(R.string.record_need_permission))
+        }
+    }
+
+    private val projectionLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val data = result.data
+        if (result.resultCode == RESULT_OK && data != null) {
+            CaptureState.reset()
+            CaptureService.start(this, result.resultCode, data, buildSystemName())
+            systemRecording = true
+            startedAt = SystemClock.elapsedRealtime()
+            binding.btnRecord.setImageResource(R.drawable.ic_stop)
+            binding.tvStatus.text = getString(R.string.record_system_recording)
+            binding.tvTimer.setTextColor(getColor(R.color.danger))
+            binding.tvTimer.text = "00:00"
+            handler.post(watcher)
+        } else {
+            toast(getString(R.string.record_projection_denied))
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -69,29 +129,74 @@ class RecordActivity : AppCompatActivity() {
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnRecord.setOnClickListener {
-            if (recording) stopRecording() else ensurePermission()
+            when {
+                systemRecording -> stopSystemCapture()
+                recordingMic -> stopMicRecording()
+                else -> startRecord()
+            }
         }
+
+        binding.sourceSystem.setOnClickListener { selectSource(true) }
+        binding.sourceMic.setOnClickListener { selectSource(false) }
+        selectSource(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+
         buildLevelBars()
     }
 
-    private fun buildLevelBars() {
-        val density = resources.displayMetrics.density
-        repeat(9) { index ->
-            val bar = View(this)
-            val params = LinearLayout.LayoutParams(
-                (6 * density).toInt(),
-                (6 * density).toInt()
-            ).apply { marginStart = (4 * density).toInt(); marginEnd = (4 * density).toInt() }
-            bar.layoutParams = params
-            bar.setBackgroundResource(R.drawable.bg_level_bar)
-            bar.alpha = 0.7f
-            binding.levelRow.gravity = Gravity.CENTER or Gravity.BOTTOM
-            binding.levelRow.addView(bar)
-            bars.add(bar)
+    override fun onResume() {
+        super.onResume()
+        if (CaptureState.recording && !systemRecording) {
+            systemRecording = true
+            binding.btnRecord.setImageResource(R.drawable.ic_stop)
+            binding.tvStatus.text = getString(R.string.record_system_recording)
+            binding.tvTimer.setTextColor(getColor(R.color.danger))
+            handler.post(watcher)
         }
     }
 
-    private fun ensurePermission() {
+    // ---------------- 音源选择 ----------------
+
+    private fun selectSource(system: Boolean) {
+        if (recordingMic || systemRecording) {
+            toast("请先结束当前录音")
+            return
+        }
+        if (system && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            toast(getString(R.string.record_need_android10))
+            return
+        }
+        systemMode = system
+        binding.sourceSystem.setBackgroundResource(
+            if (system) R.drawable.bg_chip_active else R.drawable.bg_chip
+        )
+        binding.sourceSystem.setTextColor(getColor(if (system) R.color.white else R.color.text_dim))
+        binding.sourceMic.setBackgroundResource(
+            if (!system) R.drawable.bg_chip_active else R.drawable.bg_chip
+        )
+        binding.sourceMic.setTextColor(getColor(if (!system) R.color.white else R.color.text_dim))
+        binding.tvStatus.text = getString(
+            if (system) R.string.record_system_hint else R.string.record_start_hint
+        )
+    }
+
+    private fun startRecord() {
+        ensurePermission {
+            if (systemMode) {
+                CaptureState.reset()
+                runCatching {
+                    projectionLauncher.launch(projectionManager.createScreenCaptureIntent())
+                }.onFailure { toast("无法发起录制授权：${it.message}") }
+            } else {
+                startMicRecording()
+            }
+        }
+    }
+
+    private fun stopSystemCapture() {
+        CaptureService.stop(this)
+    }
+
+    private fun ensurePermission(onGranted: () -> Unit) {
         val needed = mutableListOf<String>()
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !=
             PackageManager.PERMISSION_GRANTED
@@ -104,12 +209,19 @@ class RecordActivity : AppCompatActivity() {
         ) {
             needed.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
         }
-        if (needed.isEmpty()) startRecording() else permissionLauncher.launch(needed.toTypedArray())
+        if (needed.isEmpty()) {
+            onGranted()
+        } else {
+            pendingGrant = onGranted
+            permissionLauncher.launch(needed.toTypedArray())
+        }
     }
 
-    private fun startRecording() {
-        if (recording) return
-        if (!prepareOutput()) {
+    // ---------------- 麦克风录制 ----------------
+
+    private fun startMicRecording() {
+        if (recordingMic) return
+        if (!prepareMicOutput()) {
             toast("无法创建录音文件")
             return
         }
@@ -137,9 +249,8 @@ class RecordActivity : AppCompatActivity() {
             rec.start()
 
             recorder = rec
-            recording = true
+            recordingMic = true
             startedAt = SystemClock.elapsedRealtime()
-
             binding.btnRecord.setImageResource(R.drawable.ic_stop)
             binding.tvStatus.text = getString(R.string.record_recording)
             binding.tvTimer.setTextColor(getColor(R.color.danger))
@@ -152,9 +263,9 @@ class RecordActivity : AppCompatActivity() {
         }
     }
 
-    private fun stopRecording() {
-        if (!recording) return
-        recording = false
+    private fun stopMicRecording() {
+        if (!recordingMic) return
+        recordingMic = false
         handler.removeCallbacks(ticker)
 
         val seconds = (SystemClock.elapsedRealtime() - startedAt) / 1000
@@ -184,7 +295,7 @@ class RecordActivity : AppCompatActivity() {
         resetUi()
     }
 
-    private fun prepareOutput(): Boolean {
+    private fun prepareMicOutput(): Boolean {
         val name = "录音_" +
             SimpleDateFormat("yyyyMMdd_HHmmss", Locale.CHINA).format(Date()) + ".m4a"
         pendingName = name
@@ -219,29 +330,36 @@ class RecordActivity : AppCompatActivity() {
         return true
     }
 
-    private fun discardPending() {
-        pendingUri?.let { uri -> runCatching { contentResolver.delete(uri, null, null) } }
-        pendingFile?.let { file -> runCatching { file.delete() } }
-        pendingUri = null
-        pendingFile = null
-    }
+    private fun buildSystemName(): String =
+        "系统录音_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.CHINA).format(Date()) + ".wav"
 
-    private fun releaseRecorder() {
-        runCatching { recorder?.release() }
-        recorder = null
-        runCatching { pfd?.close() }
-        pfd = null
+    // ---------------- 界面 ----------------
+
+    private fun buildLevelBars() {
+        val density = resources.displayMetrics.density
+        binding.levelRow.gravity = Gravity.CENTER or Gravity.BOTTOM
+        repeat(9) {
+            val bar = View(this)
+            bar.layoutParams = LinearLayout.LayoutParams(
+                (6 * density).toInt(),
+                (6 * density).toInt()
+            ).apply {
+                marginStart = (4 * density).toInt()
+                marginEnd = (4 * density).toInt()
+            }
+            bar.setBackgroundResource(R.drawable.bg_level_bar)
+            bar.alpha = 0.7f
+            binding.levelRow.addView(bar)
+            bars.add(bar)
+        }
     }
 
     private fun updateLevels() {
-        val elapsed = SystemClock.elapsedRealtime() - startedAt
-        binding.tvTimer.text = formatTime(elapsed)
-
+        binding.tvTimer.text = formatTime(SystemClock.elapsedRealtime() - startedAt)
         val amplitude = runCatching { recorder?.maxAmplitude ?: 0 }.getOrDefault(0)
         val level = (amplitude / 32767f).coerceIn(0f, 1f)
         val density = resources.displayMetrics.density
         val center = (bars.size - 1) / 2f
-
         bars.forEachIndexed { index, bar ->
             val distance = kotlin.math.abs(index - center) / (bars.size / 1.8f)
             val factor = (level * (1f - distance * 0.7f)).coerceIn(0.05f, 1f)
@@ -252,7 +370,9 @@ class RecordActivity : AppCompatActivity() {
 
     private fun resetUi() {
         binding.btnRecord.setImageResource(R.drawable.ic_mic)
-        binding.tvStatus.text = getString(R.string.record_start_hint)
+        binding.tvStatus.text = getString(
+            if (systemMode) R.string.record_system_hint else R.string.record_start_hint
+        )
         binding.tvTimer.setTextColor(getColor(R.color.text))
         binding.tvTimer.text = "00:00"
         val density = resources.displayMetrics.density
@@ -270,13 +390,28 @@ class RecordActivity : AppCompatActivity() {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
+    private fun discardPending() {
+        pendingUri?.let { uri -> runCatching { contentResolver.delete(uri, null, null) } }
+        pendingFile?.let { file -> runCatching { file.delete() } }
+        pendingUri = null
+        pendingFile = null
+    }
+
+    private fun releaseRecorder() {
+        runCatching { recorder?.release() }
+        recorder = null
+        runCatching { pfd?.close() }
+        pfd = null
+    }
+
     override fun onStop() {
         super.onStop()
-        if (recording) stopRecording()
+        if (recordingMic) stopMicRecording()
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(ticker)
+        handler.removeCallbacks(watcher)
         releaseRecorder()
         super.onDestroy()
     }

@@ -30,18 +30,26 @@ public final class ActivityRecordBinding implements ViewBinding {
   public final LinearLayout levelRow;
 
   @NonNull
+  public final TextView sourceMic;
+
+  @NonNull
+  public final TextView sourceSystem;
+
+  @NonNull
   public final TextView tvStatus;
 
   @NonNull
   public final TextView tvTimer;
 
   private ActivityRecordBinding(@NonNull LinearLayout rootView, @NonNull ImageView btnBack,
-      @NonNull ImageView btnRecord, @NonNull LinearLayout levelRow, @NonNull TextView tvStatus,
-      @NonNull TextView tvTimer) {
+      @NonNull ImageView btnRecord, @NonNull LinearLayout levelRow, @NonNull TextView sourceMic,
+      @NonNull TextView sourceSystem, @NonNull TextView tvStatus, @NonNull TextView tvTimer) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnRecord = btnRecord;
     this.levelRow = levelRow;
+    this.sourceMic = sourceMic;
+    this.sourceSystem = sourceSystem;
     this.tvStatus = tvStatus;
     this.tvTimer = tvTimer;
   }
@@ -91,6 +99,18 @@ public final class ActivityRecordBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.sourceMic;
+      TextView sourceMic = ViewBindings.findChildViewById(rootView, id);
+      if (sourceMic == null) {
+        break missingId;
+      }
+
+      id = R.id.sourceSystem;
+      TextView sourceSystem = ViewBindings.findChildViewById(rootView, id);
+      if (sourceSystem == null) {
+        break missingId;
+      }
+
       id = R.id.tvStatus;
       TextView tvStatus = ViewBindings.findChildViewById(rootView, id);
       if (tvStatus == null) {
@@ -104,7 +124,7 @@ public final class ActivityRecordBinding implements ViewBinding {
       }
 
       return new ActivityRecordBinding((LinearLayout) rootView, btnBack, btnRecord, levelRow,
-          tvStatus, tvTimer);
+          sourceMic, sourceSystem, tvStatus, tvTimer);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

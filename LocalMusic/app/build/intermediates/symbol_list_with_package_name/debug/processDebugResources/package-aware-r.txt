@@ -3637,6 +3637,8 @@ id snackbar_action
 id snackbar_text
 id snap
 id snapMargins
+id sourceMic
+id sourceSystem
 id south
 id spacer
 id special_effects_controller_view_tag
@@ -4175,10 +4177,16 @@ string play_all
 string record_entry
 string record_entry_desc
 string record_hint
+string record_need_android10
 string record_need_permission
+string record_projection_denied
 string record_recording
 string record_saved
+string record_source_mic
+string record_source_system
 string record_start_hint
+string record_system_hint
+string record_system_recording
 string record_title
 string repeat_all
 string repeat_off

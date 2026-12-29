@@ -19,10 +19,18 @@ class App : Application() {
                 setShowBadge(false)
             }
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+
+            val capture = NotificationChannel(
+                CAPTURE_CHANNEL_ID,
+                "系统内录",
+                NotificationManager.IMPORTANCE_LOW
+            ).apply { description = "录制手机播放声音时的状态提示" }
+            getSystemService(NotificationManager::class.java).createNotificationChannel(capture)
         }
     }
 
     companion object {
         const val CHANNEL_ID = "playback"
+        const val CAPTURE_CHANNEL_ID = "capture"
     }
 }

@@ -8,6 +8,10 @@
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_player.xml"
     },
     {
+        "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/activity_record.xml",
+        "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_record.xml"
+    },
+    {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/view_mini_player.xml",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/view_mini_player.xml"
     },
@@ -42,10 +46,6 @@
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/activity_folder.xml",
         "source": "/root/.gradle/daemon/8.14.9/com.localmusic.app-main-39:/layout/activity_folder.xml"
-    },
-    {
-        "merged": "com.localmusic.app-mergeDebugResources-36:/layout/activity_main.xml",
-        "source": "com.localmusic.app-main-39:/layout/activity_main.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.14.9/com.localmusic.app-mergeDebugResources-36:/layout/dialog_song_sheet.xml",

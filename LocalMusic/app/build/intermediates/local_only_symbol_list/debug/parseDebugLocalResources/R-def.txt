@@ -133,6 +133,8 @@ id rvResults
 id rvSongs
 id searchBox
 id seek
+id sourceMic
+id sourceSystem
 id tabFolders
 id tabSettings
 id tabSongs
@@ -212,10 +214,16 @@ string play_all
 string record_entry
 string record_entry_desc
 string record_hint
+string record_need_android10
 string record_need_permission
+string record_projection_denied
 string record_recording
 string record_saved
+string record_source_mic
+string record_source_system
 string record_start_hint
+string record_system_hint
+string record_system_recording
 string record_title
 string repeat_all
 string repeat_off
