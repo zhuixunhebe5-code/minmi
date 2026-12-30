@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/activity_player.xml",
+        "source": "com.localmusic.app-main-34:/layout/activity_player.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/item_folder.xml",
+        "source": "com.localmusic.app-main-34:/layout/item_folder.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/item_song.xml",
+        "source": "com.localmusic.app-main-34:/layout/item_song.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/dialog_song_sheet.xml",
+        "source": "com.localmusic.app-main-34:/layout/dialog_song_sheet.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/activity_main.xml",
+        "source": "com.localmusic.app-main-34:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/item_hidden.xml",
+        "source": "com.localmusic.app-main-34:/layout/item_hidden.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/activity_folder.xml",
+        "source": "com.localmusic.app-main-34:/layout/activity_folder.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/view_mini_player.xml",
+        "source": "com.localmusic.app-main-34:/layout/view_mini_player.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/activity_record.xml",
+        "source": "com.localmusic.app-main-34:/layout/activity_record.xml"
+    },
+    {
+        "merged": "com.localmusic.app-mergeDebugResources-31:/layout/activity_hidden.xml",
+        "source": "com.localmusic.app-main-34:/layout/activity_hidden.xml"
+    }
+]

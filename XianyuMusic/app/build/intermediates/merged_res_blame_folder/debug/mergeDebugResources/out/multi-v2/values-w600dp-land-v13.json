@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.localmusic.app-mergeDebugResources-30:/values-w600dp-land-v13/values-w600dp-land-v13.xml",
+            "map": [
+                {
+                    "source": "/root/.gradle/caches/8.14.9/transforms/da012b2b5bb0fea65f8dd7e1ac4ef16b/transformed/material-1.12.0/res/values-w600dp-land-v13/values-w600dp-land-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "54",
+                        "endOffsets": "105"
+                    }
+                }
+            ]
+        }
+    ]
+}

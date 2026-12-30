@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingTop="7dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="7dp">
+
+    <ImageView
+        android:id="@+id/ivCover"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_cover1"
+        android:padding="12dp"
+        android:src="@drawable/ic_music"
+        android:tint="@color/white" />
+
+    <ImageView
+        android:id="@+id/ivPin"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="6dp"
+        android:src="@drawable/ic_pin"
+        android:tint="@color/accent"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/muted"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:textColor="@color/muted_deep"
+        android:textSize="11sp" />
+
+    <ImageView
+        android:id="@+id/ivDrag"
+        android:layout_width="24dp"
+        android:layout_height="34dp"
+        android:contentDescription="@string/drag_hint"
+        android:padding="6dp"
+        android:src="@drawable/ic_drag"
+        android:tint="@color/muted_deep"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/btnMore"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/act_info"
+        android:padding="8dp"
+        android:src="@drawable/ic_more"
+        android:tint="@color/muted_deep" />
+</LinearLayout>

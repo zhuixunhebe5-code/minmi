@@ -1,0 +1,222 @@
+[
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_activity_player.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/activity_player.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_record_stop.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_record_stop.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_mini.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_mini.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_badge.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_badge.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_music.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_music.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_cover1.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_cover1.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_mic.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_mic.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_repeat_one.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_repeat_one.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_cover4.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_cover4.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_card.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_card.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_refresh.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_refresh.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_record_circle.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_record_circle.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_pause.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_pause.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_btn_ghost.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_btn_ghost.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_info.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_info.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_activity_hidden.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/activity_hidden.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_folder.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_folder.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_chip.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_chip.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_play.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_card_stroke.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_card_stroke.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_item_folder.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/item_folder.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_pin.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_pin.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_prev.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_prev.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_activity_record.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/activity_record.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_cover3.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_cover3.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_app.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_app.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_plus.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_plus.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_dialog_song_sheet.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/dialog_song_sheet.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_play_circle.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_play_circle.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_thumb_seek.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/thumb_seek.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_dot.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_dot.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_btn_danger.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_btn_danger.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_item_song.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/item_song.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_drag.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_drag.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_delete.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_cover2.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_cover2.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_back.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_hide.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_hide.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_edit.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_edit.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_btn_primary.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_btn_primary.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_activity_folder.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/activity_folder.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_activity_main.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_more.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_more.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_list_add.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_list_add.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_level_bar.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_level_bar.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_repeat.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_repeat.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_view_mini_player.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/view_mini_player.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_settings.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_cover5.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_cover5.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_song_active.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_song_active.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_seek.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_seek.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/layout_item_hidden.xml.flat",
+        "source": "com.localmusic.app-main-34:/layout/item_hidden.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_stop.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_stop.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_ic_next.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/ic_next.xml"
+    },
+    {
+        "merged": "com.localmusic.app-debug-32:/drawable_bg_chip_active.xml.flat",
+        "source": "com.localmusic.app-main-34:/drawable/bg_chip_active.xml"
+    }
+]
