@@ -1,0 +1,205 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.localmusic"
+4    android:versionCode="31"
+5    android:versionName="3.1" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+11-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:4:5-75
+11-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:4:22-72
+12    <uses-permission
+12-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:5:5-7:38
+13        android:name="android.permission.READ_EXTERNAL_STORAGE"
+13-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:6:9-64
+14        android:maxSdkVersion="32" />
+14-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:7:9-35
+15    <uses-permission
+15-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:8:5-10:38
+16        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+16-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:9:9-65
+17        android:maxSdkVersion="28" />
+17-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:10:9-35
+18    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+18-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:11:5-82
+18-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:11:22-79
+19    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+19-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:12:5-77
+19-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:12:22-74
+20    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+20-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:13:5-77
+20-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:13:22-74
+21    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+21-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:14:5-92
+21-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:14:22-89
+22    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+22-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:15:5-94
+22-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:15:22-91
+23    <uses-permission android:name="android.permission.WAKE_LOCK" />
+23-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:16:5-68
+23-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:16:22-65
+24    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+24-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:17:5-71
+24-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:17:22-68
+25
+26    <permission
+26-->[androidx.core:core:1.13.1] /root/.gradle/caches/8.14.9/transforms/bb4421516922f29f0e5f9a0202868f87/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+27        android:name="com.localmusic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+27-->[androidx.core:core:1.13.1] /root/.gradle/caches/8.14.9/transforms/bb4421516922f29f0e5f9a0202868f87/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+28        android:protectionLevel="signature" />
+28-->[androidx.core:core:1.13.1] /root/.gradle/caches/8.14.9/transforms/bb4421516922f29f0e5f9a0202868f87/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+29
+30    <uses-permission android:name="com.localmusic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+30-->[androidx.core:core:1.13.1] /root/.gradle/caches/8.14.9/transforms/bb4421516922f29f0e5f9a0202868f87/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+30-->[androidx.core:core:1.13.1] /root/.gradle/caches/8.14.9/transforms/bb4421516922f29f0e5f9a0202868f87/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+31
+32    <application
+32-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:19:5-51:19
+33        android:name="com.localmusic.App"
+33-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:20:9-28
+34        android:allowBackup="true"
+34-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:21:9-35
+35        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+35-->[androidx.core:core:1.13.1] /root/.gradle/caches/8.14.9/transforms/bb4421516922f29f0e5f9a0202868f87/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+36        android:debuggable="true"
+37        android:extractNativeLibs="false"
+38        android:icon="@drawable/ic_app"
+38-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:22:9-40
+39        android:label="@string/app_name"
+39-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:23:9-41
+40        android:requestLegacyExternalStorage="true"
+40-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:24:9-52
+41        android:supportsRtl="true"
+41-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:25:9-35
+42        android:theme="@style/Theme.XianyuMusic" >
+42-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:26:9-49
+43        <activity
+43-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:28:9-35:20
+44            android:name="com.localmusic.ui.MainActivity"
+44-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:29:13-44
+45            android:exported="true" >
+45-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:30:13-36
+46            <intent-filter>
+46-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:31:13-34:29
+47                <action android:name="android.intent.action.MAIN" />
+47-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:32:17-69
+47-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:32:25-66
+48
+49                <category android:name="android.intent.category.LAUNCHER" />
+49-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:33:17-77
+49-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:33:27-74
+50            </intent-filter>
+51        </activity>
+52        <activity
+52-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:37:9-80
+53            android:name="com.localmusic.ui.PlayerActivity"
+53-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:37:19-52
+54            android:exported="false" />
+54-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:37:53-77
+55        <activity
+55-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:38:9-80
+56            android:name="com.localmusic.ui.FolderActivity"
+56-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:38:19-52
+57            android:exported="false" />
+57-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:38:53-77
+58        <activity
+58-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:39:9-80
+59            android:name="com.localmusic.ui.HiddenActivity"
+59-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:39:19-52
+60            android:exported="false" />
+60-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:39:53-77
+61        <activity
+61-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:40:9-80
+62            android:name="com.localmusic.ui.RecordActivity"
+62-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:40:19-52
+63            android:exported="false" />
+63-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:40:53-77
+64
+65        <service
+65-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:42:9-45:61
+66            android:name="com.localmusic.player.PlayerService"
+66-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:43:13-49
+67            android:exported="false"
+67-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:44:13-37
+68            android:foregroundServiceType="mediaPlayback" />
+68-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:45:13-58
+69        <service
+69-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:47:9-50:63
+70            android:name="com.localmusic.player.CaptureService"
+70-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:48:13-50
+71            android:exported="false"
+71-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:49:13-37
+72            android:foregroundServiceType="mediaProjection" />
+72-->/workspace/XianyuMusic/app/src/main/AndroidManifest.xml:50:13-60
+73
+74        <provider
+74-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/cd0311c8039a2e9c2291b8ce444f7e90/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+75            android:name="androidx.startup.InitializationProvider"
+75-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/cd0311c8039a2e9c2291b8ce444f7e90/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+76            android:authorities="com.localmusic.androidx-startup"
+76-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/cd0311c8039a2e9c2291b8ce444f7e90/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+77            android:exported="false" >
+77-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/cd0311c8039a2e9c2291b8ce444f7e90/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+78            <meta-data
+78-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/cd0311c8039a2e9c2291b8ce444f7e90/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+79                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+79-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/cd0311c8039a2e9c2291b8ce444f7e90/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+80                android:value="androidx.startup" />
+80-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/cd0311c8039a2e9c2291b8ce444f7e90/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+81            <meta-data
+81-->[androidx.lifecycle:lifecycle-process:2.6.2] /root/.gradle/caches/8.14.9/transforms/cc8f81993cd24517e23231f839df740f/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+82                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+82-->[androidx.lifecycle:lifecycle-process:2.6.2] /root/.gradle/caches/8.14.9/transforms/cc8f81993cd24517e23231f839df740f/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+83                android:value="androidx.startup" />
+83-->[androidx.lifecycle:lifecycle-process:2.6.2] /root/.gradle/caches/8.14.9/transforms/cc8f81993cd24517e23231f839df740f/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+84            <meta-data
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+85                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+86                android:value="androidx.startup" />
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+87        </provider>
+88
+89        <receiver
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+90            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+91            android:directBootAware="false"
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+92            android:enabled="true"
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+93            android:exported="true"
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+94            android:permission="android.permission.DUMP" >
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+95            <intent-filter>
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+96                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+97            </intent-filter>
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+99                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+100            </intent-filter>
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+102                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+103            </intent-filter>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+105                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /root/.gradle/caches/8.14.9/transforms/50fcc2e6acc06cf005d2a2c12a910692/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+106            </intent-filter>
+107        </receiver>
+108    </application>
+109
+110</manifest>
