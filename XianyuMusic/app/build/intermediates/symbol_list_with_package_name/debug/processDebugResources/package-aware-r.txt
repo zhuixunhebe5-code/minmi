@@ -3576,6 +3576,7 @@ id tvMinDurationValue
 id tvMode
 id tvName
 id tvPinLabel
+id tvPlays
 id tvPos
 id tvScanInfo
 id tvStatus

@@ -32,6 +32,14 @@ class SongAdapter(
             }
         }
 
+    var playCounts: Map<Long, Int> = emptyMap()
+        set(value) {
+            if (field != value) {
+                field = value
+                notifyDataSetChanged()
+            }
+        }
+
     var dragStarter: ((RecyclerView.ViewHolder) -> Unit)? = null
 
     var dragEnabled: Boolean = false
@@ -76,6 +84,9 @@ class SongAdapter(
             binding.tvTitle.text = song.title
             binding.tvSub.text = "${song.subtitle} · ${song.album.ifBlank { "未知专辑" }}"
             binding.tvTime.text = song.durationText
+            val plays = playCounts[song.id] ?: 0
+            binding.tvPlays.text = if (plays > 0) "播放 $plays 次" else ""
+            binding.tvPlays.visibility = if (plays > 0) View.VISIBLE else View.GONE
 
             binding.ivPin.visibility =
                 if (pinnedIds.contains(song.id)) View.VISIBLE else View.GONE

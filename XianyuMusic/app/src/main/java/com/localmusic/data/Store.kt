@@ -14,6 +14,7 @@ object Store {
     private const val KEY_PINNED = "pinned_ids"
     private const val KEY_ORDER = "song_order"
     private const val KEY_TITLES = "title_overrides"
+    private const val KEY_PLAYS = "play_counts"
     private const val SEP = "\u0001"
 
     const val DEFAULT_MIN_SECONDS = 20L
@@ -175,6 +176,30 @@ object Store {
 
     fun saveOrder(context: Context, ids: List<Long>) {
         prefs(context).edit().putString(KEY_ORDER, ids.joinToString(",")).apply()
+    }
+
+    // ---------------- 播放次数 ----------------
+
+    fun playCounts(context: Context): Map<Long, Int> =
+        prefs(context).getStringSet(KEY_PLAYS, emptySet()).orEmpty()
+            .mapNotNull { entry ->
+                val index = entry.indexOf(SEP)
+                if (index <= 0) return@mapNotNull null
+                val id = entry.substring(0, index).toLongOrNull() ?: return@mapNotNull null
+                val count = entry.substring(index + 1).toIntOrNull() ?: return@mapNotNull null
+                id to count
+            }
+            .toMap()
+
+    /** 播放一次，返回累计次数 */
+    fun incrementPlayCount(context: Context, id: Long): Int {
+        val counts = playCounts(context).toMutableMap()
+        val next = (counts[id] ?: 0) + 1
+        counts[id] = next
+        prefs(context).edit()
+            .putStringSet(KEY_PLAYS, counts.map { "${it.key}$SEP${it.value}" }.toSet())
+            .apply()
+        return next
     }
 
     // ---------------- 自定义歌曲名 ----------------

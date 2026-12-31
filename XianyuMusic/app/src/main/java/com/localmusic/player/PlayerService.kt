@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import com.localmusic.App
 import com.localmusic.R
 import com.localmusic.data.Song
+import com.localmusic.data.Store
 import com.localmusic.ui.PlayerActivity
 
 /** 后台播放服务：MediaPlayer + 前台通知 */
@@ -160,7 +161,10 @@ class PlayerService : Service() {
             }
             media.setOnPreparedListener { mp ->
                 prepared = true
-                if (autoPlay) mp.start()
+                if (autoPlay) {
+                    mp.start()
+                    runCatching { Store.incrementPlayCount(this, song.id) }
+                }
                 val duration = runCatching { mp.duration }.getOrDefault(song.duration.toInt())
                 PlaybackHub.update { state ->
                     state.copy(song = song, playing = autoPlay, duration = duration, mode = mode)

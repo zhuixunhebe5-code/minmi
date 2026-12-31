@@ -267,6 +267,7 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
         list = list.sortedBy { if (pinned.contains(it.id)) 0 else 1 }
 
         adapter.pinnedIds = pinned
+        adapter.playCounts = Store.playCounts(this)
         adapter.dragEnabled = !recentSort
         adapter.submit(list)
         adapter.playingId = PlaybackHub.state.song?.id ?: -1L
@@ -376,6 +377,7 @@ class MainActivity : AppCompatActivity(), PlaybackHub.Listener {
 
     override fun onState(state: PlaybackHub.State) {
         adapter.playingId = state.song?.id ?: -1L
+        adapter.playCounts = Store.playCounts(this)
         val song = state.song
         if (song == null) {
             binding.miniPlayer.root.visibility = View.GONE

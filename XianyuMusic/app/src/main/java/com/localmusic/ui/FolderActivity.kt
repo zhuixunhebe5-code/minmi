@@ -58,6 +58,7 @@ class FolderActivity : AppCompatActivity() {
             val list = all.filter { ids.contains(it.id) }
                 .sortedBy { if (pinned.contains(it.id)) 0 else 1 }
             adapter.pinnedIds = pinned
+            adapter.playCounts = Store.playCounts(this)
             adapter.submit(list)
             adapter.playingId = PlaybackHub.state.song?.id ?: -1L
             val minutes = list.sumOf { it.duration } / 60000

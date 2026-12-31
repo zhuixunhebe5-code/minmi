@@ -2124,7 +2124,7 @@
   </string>
     <string description="Content description for the X button to clear text [CHAR_LIMIT=NONE]" name="searchview_clear_text_content_description">Clear text</string>
     <string description="Content description for the navigation button to return to the previous screen [CHAR_LIMIT=NONE]" name="searchview_navigation_content_description">Back</string>
-    <string name="set_about">咸鱼音乐 v3.1 · 扫描手机全部音频，数据全部留在本机</string>
+    <string name="set_about">咸鱼音乐 v3.2 · 扫描手机全部音频，数据全部留在本机</string>
     <string name="set_all_files">所有文件访问权限</string>
     <string name="set_all_files_denied">未授予 · 点击开启</string>
     <string name="set_all_files_granted">已授予 · 可扫描全盘</string>
